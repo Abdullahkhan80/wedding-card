@@ -1,0 +1,58 @@
+---
+import { weddingData } from '../data/wedding';
+import OrnamentDivider from './OrnamentDivider.astro';
+
+const { invitation, couple } = weddingData;
+---
+
+<section id="invitation" class="relative py-16 sm:py-24 px-5 bg-ivory bg-jali-pattern">
+  <div class="max-w-3xl mx-auto reveal">
+    <div class="relative rounded-3xl border border-gold/40 bg-ivory/95 px-6 py-10 sm:px-12 sm:py-14 shadow-sm text-center">
+      <!-- Corner Gold Accents -->
+      <span class="pointer-events-none absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-gold/60 rounded-tl-md" aria-hidden="true"></span>
+      <span class="pointer-events-none absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-gold/60 rounded-tr-md" aria-hidden="true"></span>
+      <span class="pointer-events-none absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-gold/60 rounded-bl-md" aria-hidden="true"></span>
+      <span class="pointer-events-none absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-gold/60 rounded-br-md" aria-hidden="true"></span>
+
+      <p class="text-xs uppercase tracking-[0.25em] text-maroon font-medium">
+        {invitation.sectionLabel}
+      </p>
+      <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-emerald">
+        {invitation.heading}
+      </h2>
+
+      <OrnamentDivider />
+
+      <!-- Parents' Names -->
+      <div class="mt-5 space-y-2">
+        <p class="font-serif text-lg sm:text-xl text-emerald font-semibold">
+          {couple.groomParents} <span class="text-gold font-normal px-1">&amp;</span> {couple.brideParents}
+        </p>
+        <p class="text-xs sm:text-sm uppercase tracking-[0.18em] text-muted">
+          {invitation.parentsConnector}
+        </p>
+        <p class="pt-1 font-serif text-2xl sm:text-3xl text-maroon font-semibold">
+          {couple.groomFullName} <span class="text-gold font-normal">&amp;</span> {couple.brideFullName}
+        </p>
+      </div>
+
+      <!-- English Invitation Message -->
+      <p class="mt-6 text-sm sm:text-base leading-relaxed text-ink/85 max-w-2xl mx-auto">
+        {invitation.englishMessage}
+      </p>
+
+      <!-- Single Line in Urdu -->
+      <p
+        class="mt-6 pt-5 border-t border-gold/30 text-lg sm:text-xl text-emerald font-medium leading-loose"
+        dir="rtl"
+        lang="ur"
+      >
+        {invitation.urduLine}
+      </p>
+
+      <p class="mt-3 text-xs sm:text-sm italic text-muted">
+        {invitation.closingNote}
+      </p>
+    </div>
+  </div>
+</section>

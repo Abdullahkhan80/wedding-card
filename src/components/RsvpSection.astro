@@ -1,0 +1,195 @@
+---
+import { weddingData, formatWhatsAppDigits } from '../data/wedding';
+import OrnamentDivider from './OrnamentDivider.astro';
+
+const { rsvpSection, contact, couple } = weddingData;
+const whatsappDigits = formatWhatsAppDigits(contact.whatsappNumber);
+---
+
+<section id="rsvp" class="py-16 sm:py-24 px-5 bg-ivory bg-jali-pattern">
+  <div class="max-w-2xl mx-auto reveal">
+    <div class="text-center">
+      <p class="text-xs uppercase tracking-[0.25em] text-maroon font-medium">
+        {rsvpSection.sectionLabel}
+      </p>
+      <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-emerald">
+        {rsvpSection.heading}
+      </h2>
+      <OrnamentDivider />
+      <p class="text-sm sm:text-base text-muted leading-relaxed">
+        {rsvpSection.subheading}
+      </p>
+    </div>
+
+    <form
+      id="rsvp-form"
+      data-whatsapp-digits={whatsappDigits}
+      data-couple={couple.displayTitle}
+      novalidate
+      class="mt-8 sm:mt-10 rounded-3xl border border-gold/40 bg-ivory p-6 sm:p-9 shadow-sm space-y-5"
+    >
+      <!-- Guest Name (Required) -->
+      <div>
+        <label for="rsvp-name" class="block text-sm font-medium text-emerald mb-1.5">
+          Full Name <span class="text-maroon" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="rsvp-name"
+          name="name"
+          type="text"
+          required
+          autocomplete="name"
+          placeholder="e.g. Bilal Ahmed & Family"
+          class="w-full rounded-xl border border-gold/45 bg-white/80 px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/20"
+        />
+        <p id="rsvp-name-error" class="mt-1.5 hidden text-xs font-medium text-maroon" role="alert">
+          Please enter your name before sending your RSVP.
+        </p>
+      </div>
+
+      <!-- Guests & Attending Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label for="rsvp-guests" class="block text-sm font-medium text-emerald mb-1.5">
+            Number of Guests
+          </label>
+          <select
+            id="rsvp-guests"
+            name="guests"
+            class="w-full rounded-xl border border-gold/45 bg-white/80 px-4 py-3 text-sm text-ink focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/20"
+          >
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5">5 Guests</option>
+          </select>
+        </div>
+
+        <div>
+          <span class="block text-sm font-medium text-emerald mb-1.5">Attending?</span>
+          <div class="grid grid-cols-3 gap-2">
+            {
+              ['Yes', 'No', 'Maybe'].map((choice, i) => (
+                <label class="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="attending"
+                    value={choice}
+                    checked={i === 0}
+                    class="peer sr-only"
+                  />
+                  <span class="flex items-center justify-center rounded-xl border border-gold/45 bg-white/80 py-2.5 text-xs sm:text-sm font-medium text-ink transition peer-checked:border-emerald peer-checked:bg-emerald peer-checked:text-ivory">
+                    {choice}
+                  </span>
+                </label>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Message -->
+      <div>
+        <label for="rsvp-message" class="block text-sm font-medium text-emerald mb-1.5">
+          Message &amp; Duas
+        </label>
+        <textarea
+          id="rsvp-message"
+          name="message"
+          rows="3"
+          placeholder="Which events will you be joining, or leave a warm blessing for the couple..."
+          class="w-full rounded-xl border border-gold/45 bg-white/80 px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/20"
+        ></textarea>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-maroon px-7 py-3.5 text-sm font-semibold tracking-wide text-ivory shadow-md transition hover:bg-maroon-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon"
+      >
+        <svg class="w-5 h-5 text-gold-light shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37z" />
+        </svg>
+        <span>{rsvpSection.submitLabel}</span>
+      </button>
+
+      <!-- On-Page Success Message -->
+      <div
+        id="rsvp-success"
+        class="hidden rounded-2xl border border-emerald/30 bg-emerald/10 p-4 text-center"
+        role="status"
+      >
+        <p class="font-serif text-lg font-semibold text-emerald">{rsvpSection.successTitle}</p>
+        <p class="mt-1 text-xs sm:text-sm text-ink/85">{rsvpSection.successBody}</p>
+        <a
+          id="rsvp-whatsapp-fallback"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-maroon underline underline-offset-4 hover:text-emerald"
+        >
+          Open WhatsApp Message Again
+        </a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('rsvp-form') as HTMLFormElement | null;
+  const nameInput = document.getElementById('rsvp-name') as HTMLInputElement | null;
+  const guestsSelect = document.getElementById('rsvp-guests') as HTMLSelectElement | null;
+  const messageInput = document.getElementById('rsvp-message') as HTMLTextAreaElement | null;
+  const nameError = document.getElementById('rsvp-name-error');
+  const successBox = document.getElementById('rsvp-success');
+  const fallbackLink = document.getElementById('rsvp-whatsapp-fallback') as HTMLAnchorElement | null;
+
+  nameInput?.addEventListener('input', () => {
+    if (nameInput.value.trim().length > 0) {
+      nameError?.classList.add('hidden');
+      nameInput.classList.remove('border-maroon');
+    }
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!nameInput || !guestsSelect || !messageInput) return;
+
+    const guestName = nameInput.value.trim();
+    if (!guestName) {
+      nameError?.classList.remove('hidden');
+      nameInput.classList.add('border-maroon');
+      nameInput.focus();
+      return;
+    }
+
+    nameError?.classList.add('hidden');
+    nameInput.classList.remove('border-maroon');
+
+    const guests = guestsSelect.value;
+    const attendingRadio = form.querySelector<HTMLInputElement>('input[name="attending"]:checked');
+    const attending = attendingRadio ? attendingRadio.value : 'Yes';
+    const note = messageInput.value.trim() || 'Looking forward to celebrating with you!';
+
+    const digits = form.dataset.whatsappDigits || '';
+    const coupleTitle = form.dataset.couple || 'Wedding RSVP';
+
+    const text = [
+      `Assalam-o-Alaikum! Wedding RSVP for ${coupleTitle}`,
+      `Name: ${guestName}`,
+      `Number of Guests: ${guests}`,
+      `Attending: ${attending}`,
+      `Message: ${note}`,
+    ].join('\n');
+
+    const waUrl = `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+
+    if (fallbackLink) {
+      fallbackLink.href = waUrl;
+    }
+    successBox?.classList.remove('hidden');
+
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  });
+</script>

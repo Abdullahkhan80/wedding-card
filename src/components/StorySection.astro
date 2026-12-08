@@ -1,0 +1,68 @@
+---
+import { weddingData } from '../data/wedding';
+import OrnamentDivider from './OrnamentDivider.astro';
+
+const { storySection, story } = weddingData;
+---
+
+<section id="story" class="py-16 sm:py-24 px-5 bg-ivory">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <p class="text-xs uppercase tracking-[0.25em] text-maroon font-medium">
+        {storySection.sectionLabel}
+      </p>
+      <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-emerald">
+        {storySection.heading}
+      </h2>
+      <OrnamentDivider />
+      <p class="text-sm sm:text-base text-muted leading-relaxed">
+        {storySection.subheading}
+      </p>
+    </div>
+
+    <!-- 3-Step Timeline -->
+    <div class="relative mt-12 sm:mt-16">
+      <!-- Vertical line on mobile / centered line on desktop -->
+      <div
+        class="absolute left-5 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-gold/20 via-gold to-gold/20 md:-translate-x-1/2"
+        aria-hidden="true"
+      ></div>
+
+      <ol class="space-y-8 sm:space-y-12">
+        {
+          story.map((item, idx) => {
+            const isEven = idx % 2 === 1;
+            return (
+              <li class="reveal relative pl-14 md:pl-0 md:grid md:grid-cols-2 md:gap-10 md:items-center">
+                <!-- Timeline Node Marker -->
+                <div
+                  class="absolute left-0 md:left-1/2 top-2 md:top-1/2 md:-translate-y-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full border-2 border-gold bg-emerald text-gold-light flex items-center justify-center font-serif text-sm font-semibold shadow-sm z-10"
+                  aria-hidden="true"
+                >
+                  {item.step}
+                </div>
+
+                {/* Card placement alternates on desktop */}
+                <div
+                  class={`rounded-2xl border border-gold/35 bg-ivory-deep/45 p-5 sm:p-6 shadow-sm ${
+                    isEven ? 'md:col-start-2' : 'md:col-start-1 md:text-right'
+                  }`}
+                >
+                  <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-maroon font-medium">
+                    {item.date}
+                  </p>
+                  <h3 class="mt-1.5 font-serif text-xl sm:text-2xl font-semibold text-emerald">
+                    {item.title}
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-ink/85">
+                    {item.description}
+                  </p>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </div>
+  </div>
+</section>
