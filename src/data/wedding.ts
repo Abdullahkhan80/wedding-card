@@ -68,6 +68,14 @@ export interface WeddingConfig {
     orderInquiryPrefill: string;
     floatingCtaLabel: string;
   };
+  welcome: {
+    enabled: boolean;
+    eyebrow: string;
+    subtitle: string;
+    ctaLabel: string;
+    hintText: string;
+    colors: string[];
+  };
   hero: {
     bismillahArabic: string;
     bismillahTransliteration: string;
@@ -77,6 +85,8 @@ export interface WeddingConfig {
     backgroundImageAlt: string;
     rsvpButtonLabel: string;
     orderButtonLabel: string;
+    poeticLine: string;
+    scrollCueLabel: string;
     /** Target Nikah ISO timestamp with PKT (+05:00) offset for the live countdown */
     countdownTargetIso: string;
     countdownHeading: string;
@@ -211,6 +221,14 @@ export const weddingData: WeddingConfig = {
       'Assalam-o-Alaikum! I saw the Ahmed & Ayesha wedding website demo from Your Brand Name and would like to order a personalized digital wedding invitation for our upcoming wedding.',
     floatingCtaLabel: 'WhatsApp Par Order Karein',
   },
+  welcome: {
+    enabled: true,
+    eyebrow: 'Khush Amdeed • You Are Invited',
+    subtitle: 'Join our families in celebrating four days of love, prayers & festivities',
+    ctaLabel: 'Tap Seal to Open',
+    hintText: 'Tap the golden wax seal to unfold your invitation',
+    colors: ['#3B0F20', '#5E1B34', '#A84768', '#E6A4B4', '#FFF5F7'],
+  },
   hero: {
     bismillahArabic: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ',
     bismillahTransliteration: 'In the name of Allah, the Most Gracious, the Most Merciful',
@@ -221,6 +239,9 @@ export const weddingData: WeddingConfig = {
     backgroundImageAlt: 'Traditional South Asian bride and groom on their wedding day',
     rsvpButtonLabel: 'RSVP Karein',
     orderButtonLabel: 'WhatsApp Par Order Karein',
+    poeticLine:
+      'Two hearts joined in faith, gratitude, and families’ prayers — join us as we begin our forever.',
+    scrollCueLabel: 'Scroll to Explore Celebrations',
     countdownTargetIso: '2027-02-15T19:00:00+05:00',
     countdownHeading: 'Counting Down to the Nikah',
   },
@@ -248,13 +269,13 @@ export const weddingData: WeddingConfig = {
       timeDisplay: '7:00 PM Onwards',
       venue: 'Royal Palm Golf & Country Club',
       city: 'Lahore',
-      dressCode: 'Emerald, Mustard & Festive Traditionals',
+      dressCode: 'Blush Pink, Ivory & Festive Traditionals',
       accent: 'emerald',
       mapsUrl: 'https://maps.google.com/?q=Royal+Palm+Golf+and+Country+Club+Lahore',
       calendarStartIso: '2027-02-13T19:00:00+05:00',
       calendarEndIso: '2027-02-13T23:30:00+05:00',
       calendarDescription:
-        'Mehndi celebration of Ahmed Khan & Ayesha Malik. Dress code: Emerald, Mustard & Festive Traditionals.',
+        'Mehndi celebration of Ahmed Khan & Ayesha Malik. Dress code: Blush Pink, Ivory & Festive Traditionals.',
     },
     {
       id: 'nikah',
@@ -395,7 +416,7 @@ export const weddingData: WeddingConfig = {
       popular: false,
       tagline: 'Sleek single-screen invitation card ready for WhatsApp sharing.',
       features: [
-        'Custom portrait & emerald-gold design',
+        'Custom portrait & blush-gold design',
         'Mehndi, Nikah, Baraat & Walima details',
         'Clickable Google Maps venue pin',
         'High-res PDF & mobile image formats',
