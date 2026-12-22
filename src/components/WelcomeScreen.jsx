@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const TIMELINE_REVEAL_MS = 2050;
-const TIMELINE_OPEN_MS = 2350;
+const TIMELINE_REVEAL_MS = 2680;
+const TIMELINE_OPEN_MS = 3050;
 
 export default function WelcomeScreen({
   enabled = true,
@@ -60,14 +60,14 @@ export default function WelcomeScreen({
 
     setStage('opening');
 
-    // Synchronized with CSS animation keyframes (~2.35s total):
-    // 0–180ms:     bow tap swell (1 -> 1.03)
-    // 120–520ms:   bow unties & fades; tap hint fades
-    // 380–1180ms:  envelope lowers gently & top flap folds open in 3D (0 -> -172deg)
-    // 900–1900ms:  invitation card emerges smoothly out of the pocket
-    // 1650–2250ms: pocket panels fall away; back panel & opened flap fade
-    // 2050ms:      Phase 5 hero text sequential reveal starts; crossfade overlay -> hero
-    // 2350ms:      overlay hidden/non-interactive, scroll unlocked, focus moved
+    // Synchronized with CSS animation keyframes (~3.05s total):
+    // 0–220ms:     bow tap swell (1 -> 1.03)
+    // 150–700ms:   bow unties & fades; tap hint fades
+    // 500–1600ms:  envelope lowers gently & top flap folds open in 3D (0 -> -172deg)
+    // 1250–2780ms: invitation card emerges out of pocket and settles to hero size
+    // 2220–2940ms: pocket panels fall away; back panel & opened flap fade
+    // 2680ms:      Phase 5 hero text reveal starts (Rimsha & Qaiser first in ~0.5s, then remaining items)
+    // 3050ms:      overlay hidden/non-interactive, scroll unlocked, focus moved
     const tReveal = window.setTimeout(() => {
       window.dispatchEvent(new CustomEvent('welcome:reveal'));
     }, TIMELINE_REVEAL_MS);
