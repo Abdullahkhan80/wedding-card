@@ -1,5 +1,5 @@
 ---
-import { weddingData, formatWhatsAppDigits } from '../data/wedding';
+import { weddingData, formatWhatsAppDigits, buildWhatsAppUrl } from '../data/wedding';
 import OrnamentDivider from './OrnamentDivider.astro';
 
 const { rsvpSection, contact, couple } = weddingData;
@@ -133,6 +133,50 @@ const whatsappDigits = formatWhatsAppDigits(contact.whatsappNumber);
         </a>
       </div>
     </form>
+
+    <!-- Contact Numbers for Help -->
+    <div class="mt-6 rounded-2xl border border-gold/35 bg-ivory/95 p-5 sm:p-6 shadow-sm text-center">
+      <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-maroon font-semibold">
+        {contact.helpHeading}
+      </p>
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {
+          contact.helpContacts.map((person) => {
+            const waHelpUrl = buildWhatsAppUrl(
+              person.whatsappPhone,
+              `Assalam-o-Alaikum ${person.name}! I need help regarding the ${couple.displayTitle} wedding invitation.`
+            );
+            return (
+              <div class="rounded-xl border border-gold/30 bg-ivory-deep/50 px-4 py-3.5 flex flex-col items-center gap-1.5">
+                <p class="font-serif text-base font-semibold text-emerald">{person.name}</p>
+                <a
+                  href={person.telHref}
+                  class="text-sm font-medium text-ink hover:text-maroon transition tracking-wide"
+                >
+                  {person.phoneDisplay}
+                </a>
+                <div class="mt-1 flex items-center gap-2">
+                  <a
+                    href={person.telHref}
+                    class="inline-flex items-center gap-1 rounded-full border border-emerald/25 bg-emerald/5 px-3 py-1 text-[11px] font-medium text-emerald transition hover:bg-emerald hover:text-ivory"
+                  >
+                    Call
+                  </a>
+                  <a
+                    href={waHelpUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 rounded-full border border-gold/50 bg-gold/10 px-3 py-1 text-[11px] font-medium text-emerald-dark transition hover:bg-gold"
+                  >
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
   </div>
 </section>
 

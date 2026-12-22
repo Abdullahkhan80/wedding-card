@@ -9,7 +9,7 @@ export default function WelcomeScreen({
   eyebrow,
   coupleTitle,
   coupleFullNames,
-  monogram = 'A & A',
+  monogram = 'R & Q',
   dateDisplay,
   cityDisplay,
   subtitle,

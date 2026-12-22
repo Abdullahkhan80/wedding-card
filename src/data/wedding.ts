@@ -41,6 +41,13 @@ export interface ServicePackage {
   ctaLabel: string;
 }
 
+export interface HelpContact {
+  name: string;
+  phoneDisplay: string;
+  telHref: string;
+  whatsappPhone: string;
+}
+
 export interface WeddingConfig {
   brand: {
     name: string;
@@ -67,6 +74,8 @@ export interface WeddingConfig {
     whatsappNumber: string;
     orderInquiryPrefill: string;
     floatingCtaLabel: string;
+    helpHeading: string;
+    helpContacts: HelpContact[];
   };
   welcome: {
     enabled: boolean;
@@ -198,33 +207,48 @@ export const weddingData: WeddingConfig = {
     tagline: 'Bespoke Digital Wedding Invitations & Event Websites',
   },
   seo: {
-    title: 'Ahmed & Ayesha — Digital Wedding Invitation | Mehndi, Nikah, Baraat & Walima',
+    title: 'Rimsha & Qaiser — Digital Wedding Invitation | Nikah & Baraat',
     description:
-      'You are warmly invited to the wedding celebrations of Ahmed Khan & Ayesha Malik in Lahore — Mehndi, Nikah, Baraat & Walima, 13–16 February 2027.',
-    canonicalUrl: 'https://yourbrandname.example.com/ahmed-ayesha',
+      'You are warmly invited to the wedding celebrations of Rimsha & Qaiser Iqbal at Usmania Restaurant & Wedding Marque, Nowshera Hakimabad — Nikah & Baraat, 4 January 2027 (1:00 PM – 4:00 PM).',
+    canonicalUrl: 'https://yourbrandname.example.com/rimsha-qaiser',
     ogImage:
       'https://images.unsplash.com/photo-1630526720753-aa4e71acf67d?auto=format&fit=crop&w=1200&q=80',
   },
   couple: {
-    groomFullName: 'Ahmed Khan',
-    groomFirstName: 'Ahmed',
-    brideFullName: 'Ayesha Malik',
-    brideFirstName: 'Ayesha',
-    displayTitle: 'Ahmed & Ayesha',
-    groomParents: 'Mr. & Mrs. Khan',
-    brideParents: 'Mr. & Mrs. Malik',
+    groomFullName: 'Qaiser Iqbal',
+    groomFirstName: 'Qaiser',
+    brideFullName: 'Rimsha',
+    brideFirstName: 'Rimsha',
+    displayTitle: 'Rimsha & Qaiser',
+    groomParents: 'The Groom’s Family',
+    brideParents: 'The Bride’s Family',
     togetherLine: 'Together with their families',
   },
   contact: {
-    whatsappNumber: '+92 300 1234567',
+    whatsappNumber: '+92 306 9816934',
     orderInquiryPrefill:
-      'Assalam-o-Alaikum! I saw the Ahmed & Ayesha wedding website demo from Your Brand Name and would like to order a personalized digital wedding invitation for our upcoming wedding.',
+      'Assalam-o-Alaikum! I saw the Rimsha & Qaiser wedding website demo from Your Brand Name and would like to order a personalized digital wedding invitation for our upcoming wedding.',
     floatingCtaLabel: 'WhatsApp Par Order Karein',
+    helpHeading: 'For Help & Information',
+    helpContacts: [
+      {
+        name: 'Abdullah',
+        phoneDisplay: '03069816934',
+        telHref: 'tel:+923069816934',
+        whatsappPhone: '+92 306 9816934',
+      },
+      {
+        name: 'Muhammad Rauf',
+        phoneDisplay: '03179505977',
+        telHref: 'tel:+923179505977',
+        whatsappPhone: '+92 317 9505977',
+      },
+    ],
   },
   welcome: {
     enabled: true,
     eyebrow: 'Khush Amdeed • You Are Invited',
-    subtitle: 'Join our families in celebrating four days of love, prayers & festivities',
+    subtitle: 'Join our families in celebrating a day of love, prayers & festivities',
     ctaLabel: 'Tap Seal to Open',
     hintText: 'Tap the golden wax seal to unfold your invitation',
     colors: ['#3B0F20', '#5E1B34', '#A84768', '#E6A4B4', '#FFF5F7'],
@@ -232,8 +256,8 @@ export const weddingData: WeddingConfig = {
   hero: {
     bismillahArabic: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ',
     bismillahTransliteration: 'In the name of Allah, the Most Gracious, the Most Merciful',
-    weddingDateDisplay: '15 February 2027',
-    weddingCityDisplay: 'Pearl Continental Hotel, Lahore',
+    weddingDateDisplay: '4 January 2027',
+    weddingCityDisplay: 'Usmania Restaurant & Wedding Marque, Nowshera Hakimabad',
     backgroundImageUrl:
       'https://images.unsplash.com/photo-1630526720753-aa4e71acf67d?auto=format&fit=crop&w=1600&q=85',
     backgroundImageAlt: 'Traditional South Asian bride and groom on their wedding day',
@@ -242,7 +266,7 @@ export const weddingData: WeddingConfig = {
     poeticLine:
       'Two hearts joined in faith, gratitude, and families’ prayers — join us as we begin our forever.',
     scrollCueLabel: 'Scroll to Explore Celebrations',
-    countdownTargetIso: '2027-02-15T19:00:00+05:00',
+    countdownTargetIso: '2027-01-04T13:00:00+05:00',
     countdownHeading: 'Counting Down to the Nikah',
   },
   invitation: {
@@ -252,78 +276,46 @@ export const weddingData: WeddingConfig = {
       'With hearts full of gratitude and joy, our families invite you to share in our happiness as we begin a blessed new chapter together. Your presence, prayers, and warm wishes mean the world to us across every celebration.',
     urduLine: 'آپ کی تشریف آوری اور دعاؤں کے ہم تہہ دل سے منتظر رہیں گے۔',
     parentsConnector: 'cordially request the honour of your presence at the wedding of their children',
-    closingNote: 'Kindly grace our Mehndi, Nikah, Baraat, and Walima with your love and duas.',
+    closingNote: 'Kindly grace our Nikah and Baraat with your love and duas.',
   },
   eventsSection: {
     sectionLabel: 'Wedding Itinerary',
     heading: 'Celebrations & Venues',
     subheading:
-      'Four unforgettable evenings of music, sacred vows, family warmth, and timeless hospitality in Lahore.',
+      'Join us for sacred vows, family warmth, and timeless hospitality at Usmania Restaurant & Wedding Marque, Nowshera Hakimabad.',
   },
   events: [
-    {
-      id: 'mehndi',
-      name: 'Mehndi',
-      subtitle: 'An Evening of Henna, Marigolds & Dholki',
-      dateDisplay: '13 February 2027',
-      timeDisplay: '7:00 PM Onwards',
-      venue: 'Royal Palm Golf & Country Club',
-      city: 'Lahore',
-      dressCode: 'Blush Pink, Ivory & Festive Traditionals',
-      accent: 'emerald',
-      mapsUrl: 'https://maps.google.com/?q=Royal+Palm+Golf+and+Country+Club+Lahore',
-      calendarStartIso: '2027-02-13T19:00:00+05:00',
-      calendarEndIso: '2027-02-13T23:30:00+05:00',
-      calendarDescription:
-        'Mehndi celebration of Ahmed Khan & Ayesha Malik. Dress code: Blush Pink, Ivory & Festive Traditionals.',
-    },
     {
       id: 'nikah',
       name: 'Nikah',
       subtitle: 'The Sacred Covenant & Dua',
-      dateDisplay: '15 February 2027',
-      timeDisplay: '7:00 PM Sharp',
-      venue: 'Pearl Continental Hotel',
-      city: 'Lahore',
+      dateDisplay: '4 January 2027',
+      timeDisplay: '1:00 PM – 4:00 PM',
+      venue: 'Usmania Restaurant & Wedding Marque',
+      city: 'Nowshera Hakimabad',
       dressCode: 'Ivory, Gold & Classic Formal',
       accent: 'gold',
-      mapsUrl: 'https://maps.google.com/?q=Pearl+Continental+Hotel+Lahore',
-      calendarStartIso: '2027-02-15T19:00:00+05:00',
-      calendarEndIso: '2027-02-15T22:30:00+05:00',
+      mapsUrl: 'https://maps.app.goo.gl/G7A3c7MdrBVVT96x6',
+      calendarStartIso: '2027-01-04T13:00:00+05:00',
+      calendarEndIso: '2027-01-04T16:00:00+05:00',
       calendarDescription:
-        'Nikah ceremony of Ahmed Khan & Ayesha Malik at Pearl Continental Hotel, Lahore. Please join us for prayers and dinner.',
+        'Nikah ceremony of Rimsha & Qaiser Iqbal at Usmania Restaurant & Wedding Marque, Nowshera Hakimabad (1:00 PM – 4:00 PM). Please join us for prayers and celebrations.',
     },
     {
       id: 'baraat',
       name: 'Baraat',
       subtitle: 'The Grand Procession & Rukhsati',
-      dateDisplay: '14 February 2027',
-      timeDisplay: '7:00 PM Onwards',
-      venue: 'Faletti’s Grand Marquee',
-      city: 'Lahore',
+      dateDisplay: '4 January 2027',
+      timeDisplay: '1:00 PM – 4:00 PM',
+      venue: 'Usmania Restaurant & Wedding Marque',
+      city: 'Nowshera Hakimabad',
       dressCode: 'Deep Maroon, Crimson & Regalia',
       accent: 'maroon',
-      mapsUrl: 'https://maps.google.com/?q=Falettis+Hotel+Lahore',
-      calendarStartIso: '2027-02-14T19:00:00+05:00',
-      calendarEndIso: '2027-02-14T23:30:00+05:00',
+      mapsUrl: 'https://maps.app.goo.gl/G7A3c7MdrBVVT96x6',
+      calendarStartIso: '2027-01-04T13:00:00+05:00',
+      calendarEndIso: '2027-01-04T16:00:00+05:00',
       calendarDescription:
-        'Baraat reception of Ahmed Khan & Ayesha Malik. Dinner will be served following the grand welcome.',
-    },
-    {
-      id: 'walima',
-      name: 'Walima',
-      subtitle: 'A Sunnah Banquet Hosted by the Khan Family',
-      dateDisplay: '16 February 2027',
-      timeDisplay: '7:00 PM Onwards',
-      venue: 'Nishat Hotel Grand Ballroom',
-      city: 'Lahore',
-      dressCode: 'Champagne, Sage & Evening Elegance',
-      accent: 'emerald',
-      mapsUrl: 'https://maps.google.com/?q=Nishat+Hotel+Gulberg+Lahore',
-      calendarStartIso: '2027-02-16T19:00:00+05:00',
-      calendarEndIso: '2027-02-16T23:00:00+05:00',
-      calendarDescription:
-        'Walima dinner hosted by Mr. & Mrs. Khan celebrating the marriage of Ahmed Khan & Ayesha Malik.',
+        'Baraat reception of Rimsha & Qaiser Iqbal at Usmania Restaurant & Wedding Marque, Nowshera Hakimabad (1:00 PM – 4:00 PM).',
     },
   ],
   storySection: {
@@ -457,7 +449,7 @@ export const weddingData: WeddingConfig = {
   ],
   footer: {
     madeWithLoveText: 'Made with love',
-    celebrationDates: '13 – 16 February 2027 • Lahore',
+    celebrationDates: '4 January 2027 • 1:00 PM – 4:00 PM • Nowshera Hakimabad',
     backToTopLabel: 'Back to Top',
   },
 };
