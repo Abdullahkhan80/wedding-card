@@ -162,12 +162,11 @@ export const weddingData: WeddingConfig = {
     tagline: 'Bespoke Digital Wedding Invitations & Event Websites',
   },
   seo: {
-    title: 'Rimsha & Qaiser — Digital Wedding Invitation | Nikah & Baraat',
+    title: 'Rimsha & Qaiser — Wedding Invitation | Nikah & Baraat',
     description:
-      'You are warmly invited to the wedding celebrations of Rimsha & Qaiser Iqbal at Usmania Restaurant & Wedding Marque, Nowshera Hakimabad — Nikah & Baraat, 4 January 2027 (1:00 PM – 4:00 PM).',
+      'You are warmly invited to the wedding celebrations of Rimsha Rauf & Qaiser Iqbal at Usmania Restaurant & Wedding Marque, Nowshera Hakimabad. Tap to open your invitation and reveal the wedding date.',
     canonicalUrl: 'https://yourbrandname.example.com/rimsha-qaiser',
-    ogImage:
-      'https://images.unsplash.com/photo-1630526720753-aa4e71acf67d?auto=format&fit=crop&w=1200&q=80',
+    ogImage: '/og-wedding-card.jpg',
   },
   couple: {
     groomFullName: 'Qaiser Iqbal',
