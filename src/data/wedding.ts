@@ -260,7 +260,8 @@ export const weddingData: WeddingConfig = {
     weddingCityDisplay: 'Usmania Restaurant & Wedding Marque, Nowshera Hakimabad',
     backgroundImageUrl:
       'https://images.unsplash.com/photo-1630526720753-aa4e71acf67d?auto=format&fit=crop&w=1600&q=85',
-    backgroundImageAlt: 'Traditional South Asian bride and groom on their wedding day',
+    backgroundImageAlt:
+      'Silhouette of bride and groom holding hands beneath a floral arch at sunset',
     rsvpButtonLabel: 'RSVP Karein',
     orderButtonLabel: 'WhatsApp Par Order Karein',
     poeticLine:

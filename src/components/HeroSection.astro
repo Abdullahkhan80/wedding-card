@@ -1,6 +1,7 @@
 ---
 import { weddingData } from '../data/wedding';
 import OrnamentDivider from './OrnamentDivider.astro';
+import heroBgImage from '../Public/Wedding Silhouette of Bride and Groom   - Made with PosterMyWall.jpg';
 
 const { hero, couple, welcome } = weddingData;
 ---
@@ -13,7 +14,7 @@ const { hero, couple, welcome } = weddingData;
 >
   <!-- Full-screen background photography -->
   <img
-    src={hero.backgroundImageUrl}
+    src={heroBgImage.src}
     alt={hero.backgroundImageAlt}
     class="absolute inset-0 h-full w-full object-cover object-center scale-[1.02]"
     loading="eager"
