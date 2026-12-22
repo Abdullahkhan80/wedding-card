@@ -517,6 +517,106 @@
   animation: chandelierBreath 6.6s ease-in-out infinite;
 }
 
+/* ----------------------------------------------------------------
+   Hanging Fanoos Lanterns (drop smoothly after envelope opens)
+---------------------------------------------------------------- */
+@keyframes fanoosDropIn {
+  0% {
+    transform: translate3d(0, -108%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fanoosFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fanoosTiltLeft {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes fanoosSwayLeft {
+  0% {
+    transform: rotate(-2deg);
+  }
+  100% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes fanoosTiltRight {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes fanoosSwayRight {
+  0% {
+    transform: rotate(2deg);
+  }
+  100% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes fanoosGlowBreath {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.fanoos-drop {
+  opacity: 0;
+  transform: translate3d(0, -108%, 0);
+}
+
+#top.hero-revealed .fanoos-drop-left {
+  animation:
+    fanoosDropIn 2100ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both,
+    fanoosFadeIn 900ms ease-out 260ms both;
+}
+
+#top.hero-revealed .fanoos-drop-right {
+  animation:
+    fanoosDropIn 2100ms cubic-bezier(0.22, 1, 0.36, 1) 480ms both,
+    fanoosFadeIn 900ms ease-out 480ms both;
+}
+
+#top.hero-revealed .fanoos-sway-left {
+  animation:
+    fanoosTiltLeft 1800ms cubic-bezier(0.37, 0, 0.63, 1) 2200ms both,
+    fanoosSwayLeft 3400ms ease-in-out 4000ms infinite alternate;
+}
+
+#top.hero-revealed .fanoos-sway-right {
+  animation:
+    fanoosTiltRight 1800ms cubic-bezier(0.37, 0, 0.63, 1) 2420ms both,
+    fanoosSwayRight 3700ms ease-in-out 4220ms infinite alternate;
+}
+
+.fanoos-glow {
+  animation: fanoosGlowBreath 3.6s ease-in-out infinite;
+}
+
 .hero-scroll-chevron {
   opacity: 0;
 }
@@ -729,10 +829,18 @@
   .ambient-sway-top,
   .ambient-sway-bottom,
   .ambient-chandelier,
+  .fanoos-drop,
+  .fanoos-sway,
+  .fanoos-glow,
   .hero-scroll-chevron,
   .petal-fall,
   .cd-tick {
     animation: none !important;
+  }
+
+  .fanoos-drop {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .hero-scroll-chevron {

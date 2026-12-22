@@ -179,6 +179,107 @@ const petals = [
       </svg>
     </div>
 
+    <!-- Two Hanging Vintage Fanoos Lanterns (drop smoothly from top after envelope opens) -->
+    <div
+      class="fanoos-drop fanoos-drop-left pointer-events-none select-none absolute top-0 left-[4%] sm:left-[9%] z-[7] w-[54px] sm:w-[68px]"
+      aria-hidden="true"
+    >
+      <div class="fanoos-sway fanoos-sway-left origin-top">
+        <svg viewBox="0 0 64 218" fill="none" class="w-full h-auto block overflow-visible">
+          <defs>
+            <linearGradient id="fanoosMetalL" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#D4C2A6" />
+              <stop offset="50%" stop-color="#A89274" />
+              <stop offset="100%" stop-color="#836E54" />
+            </linearGradient>
+            <radialGradient id="fanoosGlowL" cx="50%" cy="52%" r="50%">
+              <stop offset="0%" stop-color="#FFF7DD" stop-opacity="0.9" />
+              <stop offset="55%" stop-color="#F5D79D" stop-opacity="0.42" />
+              <stop offset="100%" stop-color="#F5E6E4" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="fanoosGlassL" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFF9EB" stop-opacity="0.88" />
+              <stop offset="65%" stop-color="#F9E5BA" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#EED19A" stop-opacity="0.58" />
+            </linearGradient>
+          </defs>
+          <!-- Hanging cord + top ring -->
+          <line x1="32" y1="0" x2="32" y2="112" stroke="url(#fanoosMetalL)" stroke-width="1.2" />
+          <circle cx="32" cy="116" r="4" stroke="url(#fanoosMetalL)" stroke-width="1.2" fill="#FCF6F4" />
+          <!-- Soft warm aura glow -->
+          <circle class="fanoos-glow" cx="32" cy="160" r="28" fill="url(#fanoosGlowL)" />
+          <!-- Dome finial & cap -->
+          <path d="M32 120 L35 126 H29 Z" fill="url(#fanoosMetalL)" />
+          <path d="M18 140 C18 128 24 126 32 126 C40 126 46 128 46 140 Z" fill="url(#fanoosMetalL)" />
+          <path d="M15 140 H49 L47 143 H17 Z" fill="#8C7659" />
+          <!-- Lantern glass body -->
+          <path d="M18 143 H46 L42 180 H22 Z" fill="url(#fanoosGlassL)" stroke="url(#fanoosMetalL)" stroke-width="1.25" />
+          <!-- Decorative arched filigree mullions -->
+          <path d="M32 143 V180" stroke="url(#fanoosMetalL)" stroke-width="1" />
+          <path d="M22 154 C24 146 40 146 42 154" stroke="url(#fanoosMetalL)" stroke-width="0.95" fill="none" />
+          <path d="M24 172 C27 166 37 166 40 172" stroke="url(#fanoosMetalL)" stroke-width="0.8" fill="none" />
+          <!-- Inner candlelight flame -->
+          <ellipse class="fanoos-glow" cx="32" cy="161" rx="3.2" ry="5.6" fill="#FFFDF4" />
+          <ellipse cx="32" cy="163" rx="1.6" ry="3.2" fill="#F0B965" opacity="0.8" />
+          <!-- Base & dangling finial drop -->
+          <path d="M19 180 H45 L42 185 H22 Z" fill="url(#fanoosMetalL)" />
+          <path d="M26 185 H38 L32 195 Z" fill="#9A8366" />
+          <line x1="32" y1="195" x2="32" y2="203" stroke="url(#fanoosMetalL)" stroke-width="1" />
+          <circle cx="32" cy="206" r="2.6" fill="url(#fanoosMetalL)" />
+        </svg>
+      </div>
+    </div>
+
+    <div
+      class="fanoos-drop fanoos-drop-right pointer-events-none select-none absolute top-0 right-[4%] sm:right-[9%] z-[7] w-[52px] sm:w-[64px]"
+      aria-hidden="true"
+    >
+      <div class="fanoos-sway fanoos-sway-right origin-top">
+        <svg viewBox="0 0 64 190" fill="none" class="w-full h-auto block overflow-visible">
+          <defs>
+            <linearGradient id="fanoosMetalR" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#D4C2A6" />
+              <stop offset="50%" stop-color="#A89274" />
+              <stop offset="100%" stop-color="#836E54" />
+            </linearGradient>
+            <radialGradient id="fanoosGlowR" cx="50%" cy="52%" r="50%">
+              <stop offset="0%" stop-color="#FFF7DD" stop-opacity="0.9" />
+              <stop offset="55%" stop-color="#F5D79D" stop-opacity="0.42" />
+              <stop offset="100%" stop-color="#F5E6E4" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="fanoosGlassR" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFF9EB" stop-opacity="0.88" />
+              <stop offset="65%" stop-color="#F9E5BA" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#EED19A" stop-opacity="0.58" />
+            </linearGradient>
+          </defs>
+          <!-- Hanging cord + top ring -->
+          <line x1="32" y1="0" x2="32" y2="84" stroke="url(#fanoosMetalR)" stroke-width="1.2" />
+          <circle cx="32" cy="88" r="4" stroke="url(#fanoosMetalR)" stroke-width="1.2" fill="#FCF6F4" />
+          <!-- Soft warm aura glow -->
+          <circle class="fanoos-glow" cx="32" cy="132" r="28" fill="url(#fanoosGlowR)" />
+          <!-- Dome finial & cap -->
+          <path d="M32 92 L35 98 H29 Z" fill="url(#fanoosMetalR)" />
+          <path d="M18 112 C18 100 24 98 32 98 C40 98 46 100 46 112 Z" fill="url(#fanoosMetalR)" />
+          <path d="M15 112 H49 L47 115 H17 Z" fill="#8C7659" />
+          <!-- Lantern glass body -->
+          <path d="M18 115 H46 L42 152 H22 Z" fill="url(#fanoosGlassR)" stroke="url(#fanoosMetalR)" stroke-width="1.25" />
+          <!-- Decorative arched filigree mullions -->
+          <path d="M32 115 V152" stroke="url(#fanoosMetalR)" stroke-width="1" />
+          <path d="M22 126 C24 118 40 118 42 126" stroke="url(#fanoosMetalR)" stroke-width="0.95" fill="none" />
+          <path d="M24 144 C27 138 37 138 40 144" stroke="url(#fanoosMetalR)" stroke-width="0.8" fill="none" />
+          <!-- Inner candlelight flame -->
+          <ellipse class="fanoos-glow" cx="32" cy="133" rx="3.2" ry="5.6" fill="#FFFDF4" />
+          <ellipse cx="32" cy="135" rx="1.6" ry="3.2" fill="#F0B965" opacity="0.8" />
+          <!-- Base & dangling finial drop -->
+          <path d="M19 152 H45 L42 157 H22 Z" fill="url(#fanoosMetalR)" />
+          <path d="M26 157 H38 L32 167 Z" fill="#9A8366" />
+          <line x1="32" y1="167" x2="32" y2="175" stroke="url(#fanoosMetalR)" stroke-width="1" />
+          <circle cx="32" cy="178" r="2.6" fill="url(#fanoosMetalR)" />
+        </svg>
+      </div>
+    </div>
+
     <!-- Soft bottom greenery garland framing the base of the hero (slow ambient sway) -->
     <img
       src={greeneryGarland.src}
