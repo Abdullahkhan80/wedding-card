@@ -35,6 +35,22 @@ const { seo, couple, welcome } = weddingData;
 
     <meta name="theme-color" content="#F5E6E4" />
 
+    <!-- Always start at the top on reload / fresh visit instead of restoring previous scroll position -->
+    <script is:inline>
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      const scrollToTopInstant = () => {
+        try {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        } catch {
+          window.scrollTo(0, 0);
+        }
+      };
+      scrollToTopInstant();
+      window.addEventListener('pageshow', scrollToTopInstant);
+    </script>
+
     {preloadEnvelopeUrl && (
       <link rel="preload" as="image" href={preloadEnvelopeUrl} fetchpriority="high" />
     )}

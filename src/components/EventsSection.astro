@@ -26,7 +26,7 @@ const { eventsSection, events, couple, hero } = weddingData;
     aria-hidden="true"
   ></div>
 
-  <!-- Lush cascading top greenery garland -->
+  <!-- Lush cascading top greenery garland (frames the top edge above the parting curtains) -->
   <img
     src={greeneryGarland.src}
     alt=""
@@ -35,9 +35,24 @@ const { eventsSection, events, couple, hero } = weddingData;
     height="756"
     loading="lazy"
     decoding="async"
-    class="pointer-events-none garland-blend select-none absolute top-0 left-1/2 -translate-x-1/2 w-[114%] min-w-[640px] max-w-[1360px] h-[165px] sm:h-[210px] object-cover object-top opacity-95"
+    class="pointer-events-none garland-blend select-none absolute top-0 left-1/2 -translate-x-1/2 z-[21] w-[114%] min-w-[640px] max-w-[1360px] h-[165px] sm:h-[210px] object-cover object-top opacity-95"
     style="mask-image: linear-gradient(180deg, black 45%, transparent 98%); -webkit-mask-image: linear-gradient(180deg, black 45%, transparent 98%);"
   />
+
+  <!-- Sheer Pleated Ivory Wedding Curtains ("parda khulna" reveal) -->
+  <div class="events-curtains pointer-events-none absolute inset-0 z-20 overflow-hidden" aria-hidden="true">
+    <div class="events-curtain events-curtain-left"></div>
+    <div class="events-curtain events-curtain-right"></div>
+    <div class="events-curtain-seam"></div>
+  </div>
+
+  <noscript>
+    <style>
+      .events-curtains {
+        display: none !important;
+      }
+    </style>
+  </noscript>
 
   <div class="relative z-10 max-w-xl mx-auto">
     <!-- Section Heading -->
@@ -126,3 +141,45 @@ const { eventsSection, events, couple, hero } = weddingData;
     </div>
   </div>
 </section>
+
+<script>
+  const eventsEl = document.getElementById('events');
+  if (eventsEl) {
+    const openCurtains = () => {
+      eventsEl.classList.add('curtains-open');
+    };
+
+    const prefersReduced =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      openCurtains();
+    } else {
+      const startObserver = () => {
+        const obs = new IntersectionObserver(
+          (entries, observer) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              openCurtains();
+              observer.disconnect();
+            }
+          },
+          { threshold: 0.14, rootMargin: '0px 0px -8% 0px' }
+        );
+
+        const rect = eventsEl.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.88) {
+          openCurtains();
+        } else {
+          obs.observe(eventsEl);
+        }
+      };
+
+      const welcomeEl = document.getElementById('welcome-screen');
+      if (!welcomeEl || welcomeEl.getAttribute('data-state') === 'open') {
+        startObserver();
+      } else {
+        window.addEventListener('welcome:opened', startObserver, { once: true });
+      }
+    }
+  }
+</script>
