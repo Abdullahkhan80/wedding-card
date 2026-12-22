@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const TIMELINE_REVEAL_MS = 2680;
-const TIMELINE_OPEN_MS = 3050;
+const TIMELINE_REVEAL_MS = 3950;
+const TIMELINE_OPEN_MS = 4500;
 
 export default function WelcomeScreen({
   enabled = true,
@@ -16,8 +16,16 @@ export default function WelcomeScreen({
 }) {
   // Explicit 3-state flow: 'closed' -> 'opening' -> 'open'
   const [stage, setStage] = useState(enabled ? 'closed' : 'open');
+  const [headingTop, setHeadingTop] = useState(null);
   const timersRef = useRef([]);
   const scrollRestoredRef = useRef(false);
+
+  const syncHeadingPosition = () => {
+    const heading = document.getElementById('invitation-heading');
+    if (!heading) return;
+    const rect = heading.getBoundingClientRect();
+    setHeadingTop(rect.top);
+  };
 
   const clearTimers = () => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
@@ -58,16 +66,16 @@ export default function WelcomeScreen({
       return;
     }
 
+    syncHeadingPosition();
     setStage('opening');
 
-    // Synchronized with CSS animation keyframes (~3.05s total):
-    // 0–220ms:     bow tap swell (1 -> 1.03)
-    // 150–700ms:   bow unties & fades; tap hint fades
-    // 500–1600ms:  envelope lowers gently & top flap folds open in 3D (0 -> -172deg)
-    // 1250–2780ms: invitation card emerges out of pocket and settles to hero size
-    // 2220–2940ms: pocket panels fall away; back panel & opened flap fade
-    // 2680ms:      Phase 5 hero text reveal starts (Rimsha & Qaiser first in ~0.5s, then remaining items)
-    // 3050ms:      overlay hidden/non-interactive, scroll unlocked, focus moved
+    // Synchronized with CSS animation keyframes (~4.5s total):
+    // 0–1050ms:    bow tap swell & untie fade; tap hint fades (180–740ms)
+    // 720–2420ms:  envelope lowers gently & top flap folds open in 3D (0 -> -172deg)
+    // 1850–4100ms: invitation card emerges out of pocket and settles to hero size
+    // 3250–4350ms: pocket panels fall away; back panel & opened flap fade
+    // 3950ms:      Phase 5 hero text reveal starts (Rimsha & Qaiser first in ~0.5s, then remaining items)
+    // 4500ms:      overlay hidden/non-interactive, scroll unlocked, focus moved
     const tReveal = window.setTimeout(() => {
       window.dispatchEvent(new CustomEvent('welcome:reveal'));
     }, TIMELINE_REVEAL_MS);
@@ -111,7 +119,15 @@ export default function WelcomeScreen({
   }, [enabled, stage]);
 
   useEffect(() => {
+    syncHeadingPosition();
+    let active = true;
+    document.fonts?.ready?.then(() => {
+      if (active) syncHeadingPosition();
+    });
+    window.addEventListener('resize', syncHeadingPosition);
     return () => {
+      active = false;
+      window.removeEventListener('resize', syncHeadingPosition);
       clearTimers();
       restoreScrollOnce();
     };
@@ -266,28 +282,41 @@ export default function WelcomeScreen({
               height="756"
               loading="eager"
               decoding="async"
-              className="pointer-events-none garland-blend select-none absolute bottom-0 left-1/2 -translate-x-1/2 scale-y-[-1] w-[118%] min-w-[680px] max-w-[1440px] h-[140px] sm:h-[190px] object-cover object-top opacity-75"
+              className="pointer-events-none garland-blend select-none absolute bottom-0 left-1/2 -translate-x-1/2 scale-y-[-1] w-[118%] min-w-[680px] max-w-[1440px] h-[155px] sm:h-[205px] object-cover object-top opacity-70"
               style={{
-                maskImage: 'linear-gradient(180deg, black 35%, transparent 100%)',
-                WebkitMaskImage: 'linear-gradient(180deg, black 35%, transparent 100%)',
+                maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.3) 0%, black 22%, black 42%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0.3) 0%, black 22%, black 42%, transparent 100%)',
               }}
             />
           )}
 
-          {/* Simplified card centerpiece visible only while emerging (dissolves before Phase 5) */}
+          {/* Matching seamless bottom mist veil */}
           <div
-            className={`relative z-10 h-full flex flex-col items-center justify-center px-6 text-center ${
-              isOpening ? 'env-card-title-opening' : ''
-            }`}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-[8] h-32 sm:h-40"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(250,242,240,0) 0%, rgba(250,242,240,0.52) 45%, rgba(250,242,240,0.9) 78%, #FAF2F0 100%)',
+            }}
+          />
+
+          {/* Card centerpiece aligned pixel-for-pixel with #invitation-heading so it merges without blinking */}
+          <div
+            style={
+              headingTop !== null
+                ? { top: `${headingTop}px` }
+                : { top: '50%', transform: 'translateY(-50%)' }
+            }
+            className="absolute inset-x-0 z-10 px-6 text-center"
           >
             <div className="font-script text-olive-ink leading-[0.88]">
-              <span className="block text-[4.5rem] sm:text-[6.2rem] font-normal">
+              <span className="block text-[4.5rem] sm:text-[6.2rem] md:text-[7rem] font-normal tracking-normal">
                 {brideFirstName}
               </span>
               <span className="block text-[2.4rem] sm:text-[3.1rem] text-sage my-1 sm:my-1.5 font-normal">
                 &amp;
               </span>
-              <span className="block text-[4.5rem] sm:text-[6.2rem] font-normal">
+              <span className="block text-[4.5rem] sm:text-[6.2rem] md:text-[7rem] font-normal tracking-normal">
                 {groomFirstName}
               </span>
             </div>
@@ -415,13 +444,15 @@ export default function WelcomeScreen({
 
         {/* LAYER 4: TOP POINTED 3D FLAP (hinged at top edge, flips z-30 -> z-8 mid-fold) */}
         <div
-          className={`env-flap-carrier-perspective absolute inset-0 z-30 pointer-events-none ${
+          className={`absolute inset-0 z-30 pointer-events-none ${
             isOpening ? 'env-flap-carrier-opening' : ''
           }`}
           style={animTransformWillChange}
         >
           <div
-            className={`relative w-full h-full ${isOpening ? 'env-back-opening' : ''}`}
+            className={`env-flap-carrier-perspective relative w-full h-full ${
+              isOpening ? 'env-back-opening' : ''
+            }`}
             style={animWillChange}
           >
             <div
@@ -485,7 +516,7 @@ export default function WelcomeScreen({
                 style={{
                   backfaceVisibility: 'hidden',
                   WebkitBackfaceVisibility: 'hidden',
-                  transform: 'rotateX(180deg) translateZ(0.5px)',
+                  transform: 'rotateY(180deg) translateZ(0.5px)',
                 }}
               >
                 <svg

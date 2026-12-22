@@ -299,7 +299,7 @@
 }
 
 .env-bow-opening {
-  animation: bowUntie 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: bowUntie 1050ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .env-hint-enter {
@@ -307,19 +307,19 @@
 }
 
 .env-hint-exit {
-  animation: envHintExit 380ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  animation: envHintExit 560ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
 }
 
 .env-carrier-opening {
   transform-origin: 50% 100%;
-  animation: envCarrierLower 1100ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both;
+  animation: envCarrierLower 1700ms cubic-bezier(0.22, 1, 0.36, 1) 720ms both;
 }
 
 .env-flap-carrier-opening {
   transform-origin: 50% 100%;
   animation:
-    envCarrierLower 1100ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both,
-    envFlapZDrop 1100ms step-end 500ms both;
+    envCarrierLower 1700ms cubic-bezier(0.22, 1, 0.36, 1) 720ms both,
+    envFlapZDrop 1700ms step-end 720ms both;
 }
 
 .env-flap-top-3d {
@@ -328,11 +328,11 @@
 }
 
 .env-flap-top-opening {
-  animation: flapTopFoldBack 1100ms cubic-bezier(0.45, 0.05, 0.55, 0.95) 500ms both;
+  animation: flapTopFoldBack 1700ms cubic-bezier(0.45, 0.05, 0.55, 0.95) 720ms both;
 }
 
 .env-flap-shadow-opening {
-  animation: flapLiftShadow 960ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both;
+  animation: flapLiftShadow 1500ms cubic-bezier(0.22, 1, 0.36, 1) 720ms both;
 }
 
 .env-card-resting {
@@ -342,39 +342,35 @@
 
 .env-card-opening {
   transform-origin: 50% 0%;
-  animation: envCardEmerge 1530ms cubic-bezier(0.22, 1, 0.36, 1) 1250ms both;
+  animation: envCardEmerge 2250ms cubic-bezier(0.22, 1, 0.36, 1) 1850ms both;
 }
 
 .env-card-shadow-opening {
-  animation: envCardShadowLift 1080ms cubic-bezier(0.22, 1, 0.36, 1) 1280ms both;
-}
-
-.env-card-title-opening {
-  animation: envFadeOut 350ms cubic-bezier(0.22, 1, 0.36, 1) 2300ms both;
+  animation: envCardShadowLift 1600ms cubic-bezier(0.22, 1, 0.36, 1) 1900ms both;
 }
 
 .env-flap-left-opening {
-  animation: flapLeftPart 620ms cubic-bezier(0.22, 1, 0.36, 1) 2220ms both;
+  animation: flapLeftPart 950ms cubic-bezier(0.22, 1, 0.36, 1) 3250ms both;
 }
 
 .env-flap-right-opening {
-  animation: flapRightPart 620ms cubic-bezier(0.22, 1, 0.36, 1) 2220ms both;
+  animation: flapRightPart 950ms cubic-bezier(0.22, 1, 0.36, 1) 3250ms both;
 }
 
 .env-flap-bottom-opening {
-  animation: flapBottomPart 620ms cubic-bezier(0.22, 1, 0.36, 1) 2220ms both;
+  animation: flapBottomPart 950ms cubic-bezier(0.22, 1, 0.36, 1) 3250ms both;
 }
 
 .env-back-opening {
-  animation: envFadeOut 560ms cubic-bezier(0.22, 1, 0.36, 1) 2380ms both;
+  animation: envFadeOut 850ms cubic-bezier(0.22, 1, 0.36, 1) 3500ms both;
 }
 
 .env-backdrop-opening {
-  animation: envFadeOut 560ms cubic-bezier(0.22, 1, 0.36, 1) 2380ms both;
+  animation: envFadeOut 850ms cubic-bezier(0.22, 1, 0.36, 1) 3500ms both;
 }
 
 .env-stage-crossfade {
-  animation: envFadeOut 370ms cubic-bezier(0.22, 1, 0.36, 1) 2680ms both;
+  animation: envFadeOut 550ms cubic-bezier(0.22, 1, 0.36, 1) 3950ms both;
 }
 
 /* Soft drop shadows on folded envelope triangles */
@@ -419,13 +415,13 @@
   transform: translate3d(0, 12px, 0) scale(0.985);
 }
 
-/* Rimsha & Qaiser appear first in ~0.5s */
+/* Rimsha & Qaiser are already visible on the emerging envelope card — keep them steady so they merge with zero blink */
 .hero-stagger-3,
 .hero-stagger-4,
 .hero-stagger-5 {
-  transition:
-    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 
 #top.hero-revealed .hero-stagger {
@@ -433,19 +429,14 @@
   transform: none;
 }
 
-/* 1st to appear: Rimsha & Qaiser (~0.5s) */
-#top.hero-revealed .hero-stagger-3  { transition-delay: 0ms; }
-#top.hero-revealed .hero-stagger-4  { transition-delay: 60ms; }
-#top.hero-revealed .hero-stagger-5  { transition-delay: 120ms; }
-
 /* Remaining items follow at a calm, slightly slower pace */
-#top.hero-revealed .hero-stagger-1  { transition-delay: 620ms; }
-#top.hero-revealed .hero-stagger-2  { transition-delay: 850ms; }
-#top.hero-revealed .hero-stagger-6  { transition-delay: 1080ms; }
-#top.hero-revealed .hero-stagger-7  { transition-delay: 1310ms; }
-#top.hero-revealed .hero-stagger-8  { transition-delay: 1540ms; }
-#top.hero-revealed .hero-stagger-9  { transition-delay: 1770ms; }
-#top.hero-revealed .hero-stagger-10 { transition-delay: 2000ms; }
+#top.hero-revealed .hero-stagger-1  { transition-delay: 250ms; }
+#top.hero-revealed .hero-stagger-2  { transition-delay: 480ms; }
+#top.hero-revealed .hero-stagger-6  { transition-delay: 710ms; }
+#top.hero-revealed .hero-stagger-7  { transition-delay: 940ms; }
+#top.hero-revealed .hero-stagger-8  { transition-delay: 1170ms; }
+#top.hero-revealed .hero-stagger-9  { transition-delay: 1400ms; }
+#top.hero-revealed .hero-stagger-10 { transition-delay: 1630ms; }
 
 /* ----------------------------------------------------------------
    Tasteful, low-cost Ambient Motion
@@ -532,7 +523,7 @@
 
 #top.hero-revealed .hero-scroll-chevron {
   opacity: 1;
-  animation: gentleFloat 2.8s ease-in-out 3050ms infinite;
+  animation: gentleFloat 2.8s ease-in-out 2680ms infinite;
 }
 
 .petal-fall {
@@ -729,7 +720,6 @@
   .env-flap-shadow-opening,
   .env-card-opening,
   .env-card-shadow-opening,
-  .env-card-title-opening,
   .env-flap-left-opening,
   .env-flap-right-opening,
   .env-flap-bottom-opening,
