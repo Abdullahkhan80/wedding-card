@@ -1,6 +1,5 @@
 ---
 import { weddingData, buildGoogleCalendarUrl } from '../data/wedding';
-import floralUrn from '../assets/floral-urn.jpg';
 
 const { events, couple } = weddingData;
 const primaryEvent = events[0];
@@ -10,6 +9,9 @@ const calendarUrl = primaryEvent
 const mapsUrl = primaryEvent?.mapsUrl || '#';
 const venueName = primaryEvent?.venue || 'Usmania Restaurant & Wedding Marque';
 const venueCity = primaryEvent?.city || 'Nowshera Hakimabad';
+const eventDate = primaryEvent?.dateDisplay || '4 January 2027';
+const eventTime = primaryEvent?.timeDisplay || '1:00 PM – 4:00 PM';
+const initials = `${couple.brideFirstName.charAt(0)} & ${couple.groomFirstName.charAt(0)}`;
 const embedQuery = encodeURIComponent(`${venueName}, ${venueCity}`);
 const mapEmbedUrl = `https://maps.google.com/maps?q=${embedQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
 ---
@@ -82,23 +84,44 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${embedQuery}&t=&z=14&ie=UTF
       </div>
     </div>
 
-    <!-- Cream Stone Floral Urn Illustration seamlessly melted into #52673E olive background -->
+    <!-- Balanced Botanical Olive-Wreath Monogram & Timing Seal -->
     <div
       data-reveal="fade"
-      style="--reveal-delay: 180ms;"
-      class="relative z-10 mt-6 flex justify-end -mb-5 -mr-2 sm:-mr-3 pointer-events-none select-none"
+      style="--reveal-delay: 200ms;"
+      class="relative z-10 mt-8 pt-6 border-t border-cream/18 flex flex-col items-center text-center"
     >
-      <img
-        src={floralUrn.src}
-        alt=""
-        aria-hidden="true"
-        width="864"
-        height="1152"
-        loading="lazy"
-        decoding="async"
-        class="w-[155px] sm:w-[175px] aspect-[3/4] h-auto object-contain"
-        style="mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, black 60%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, black 60%, transparent 100%);"
-      />
+      <div class="relative w-24 h-24 flex items-center justify-center" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" class="w-full h-full block text-cream/75">
+          <!-- Left delicate olive sprig -->
+          <path d="M56 100 C30 96 14 76 16 50 C18 32 30 18 46 14" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+          <ellipse cx="22" cy="74" rx="5.5" ry="2.6" transform="rotate(-38 22 74)" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="0.9" />
+          <ellipse cx="17" cy="58" rx="5.5" ry="2.6" transform="rotate(-12 17 58)" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="0.9" />
+          <ellipse cx="20" cy="42" rx="5.5" ry="2.6" transform="rotate(20 20 42)" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="0.9" />
+          <ellipse cx="30" cy="27" rx="5.2" ry="2.5" transform="rotate(44 30 27)" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="0.9" />
+          <ellipse cx="35" cy="91" rx="5.2" ry="2.5" transform="rotate(-62 35 91)" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="0.9" />
+          <!-- Right mirrored olive sprig -->
+          <path d="M64 100 C90 96 106 76 104 50 C102 32 90 18 74 14" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+          <ellipse cx="98" cy="74" rx="5.5" ry="2.6" transform="rotate(38 98 74)" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="0.9" />
+          <ellipse cx="103" cy="58" rx="5.5" ry="2.6" transform="rotate(12 103 58)" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="0.9" />
+          <ellipse cx="100" cy="42" rx="5.5" ry="2.6" transform="rotate(-20 100 42)" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="0.9" />
+          <ellipse cx="90" cy="27" rx="5.2" ry="2.5" transform="rotate(-44 90 27)" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="0.9" />
+          <ellipse cx="85" cy="91" rx="5.2" ry="2.5" transform="rotate(62 85 91)" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="0.9" />
+          <!-- Tiny center dot connecting base -->
+          <circle cx="60" cy="101" r="2" fill="currentColor" fill-opacity="0.85" />
+          <!-- Inner hairline circle -->
+          <circle cx="60" cy="58" r="32" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.35" />
+        </svg>
+        <span class="absolute font-script text-[1.75rem] leading-none text-cream/95 tracking-tight">
+          {initials}
+        </span>
+      </div>
+
+      <p class="mt-3 font-serif text-[11px] uppercase tracking-[0.26em] text-cream/85">
+        {eventDate} &bull; {eventTime}
+      </p>
+      <p class="mt-1 font-serif italic text-sm text-cream/70">
+        Your presence &amp; duas will make our day complete
+      </p>
     </div>
   </div>
 </section>

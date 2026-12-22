@@ -39,28 +39,30 @@ const confettiPieces = [
   style="background: linear-gradient(180deg, #FAF2F0 0%, #FAF2F0 72%, #FBF7F4 100%);"
 >
   <div class="relative z-10 max-w-md mx-auto">
-    <div data-reveal="up">
-      <p class="font-serif text-[11px] uppercase tracking-[0.28em] text-taupe">
+    <div>
+      <p data-reveal="up" class="font-serif text-[11px] uppercase tracking-[0.28em] text-taupe">
         Scratch to Reveal
       </p>
-      <h2 class="mt-2 font-script text-4xl sm:text-5xl font-normal text-[#8E5662] leading-tight">
+      <h2
+        data-reveal="up"
+        style="--reveal-delay: 80ms;"
+        class="mt-2 font-script text-4xl sm:text-5xl font-normal text-[#8E5662] leading-tight"
+      >
         Our forever begins
       </h2>
-      <div class="my-4 flex items-center justify-center gap-3 text-[#C89AA3]" aria-hidden="true">
-        <span class="h-px w-12 bg-current/60"></span>
-        <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+      <div class="scratch-divider my-4 flex items-center justify-center gap-3 text-[#C89AA3]" aria-hidden="true">
+        <span class="scratch-divider-line scratch-divider-left h-px w-12 bg-current/60"></span>
+        <svg class="scratch-divider-heart w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
         </svg>
-        <span class="h-px w-12 bg-current/60"></span>
+        <span class="scratch-divider-line scratch-divider-right h-px w-12 bg-current/60"></span>
       </div>
     </div>
 
     <!-- Interactive Heart Scratch Card -->
     <div
       id="scratch-heart-card"
-      data-reveal="up"
-      style="--reveal-delay: 100ms;"
-      class="relative mx-auto mt-6 w-[280px] h-[260px] sm:w-[310px] sm:h-[288px] select-none"
+      class="scratch-heart-stage relative mx-auto mt-6 w-[280px] h-[260px] sm:w-[310px] sm:h-[288px] select-none"
     >
       <!-- Confetti burst layer (fires once on reveal) -->
       <div
@@ -106,14 +108,35 @@ const confettiPieces = [
         class="scratch-canvas absolute inset-0 z-10 w-full h-full cursor-pointer touch-none"
       ></canvas>
 
-      <!-- Delicate heart outline frame on top -->
+      <!-- Delicate heart outline frame + subtle clipped shimmer sweep on top -->
       <svg
         viewBox="0 0 310 288"
         class="pointer-events-none absolute inset-0 z-20 w-full h-full overflow-visible"
         aria-hidden="true"
       >
+        <defs>
+          <clipPath id="scratchHeartClip">
+            <path d="M155 268 C155 268 24 192 24 98 C24 48 62 16 106 16 C129 16 146 28 155 46 C164 28 181 16 204 16 C248 16 286 48 286 98 C286 192 155 268 155 268 Z" />
+          </clipPath>
+          <linearGradient id="scratchShimmerGrad" x1="0" y1="0" x2="1" y2="0.35">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+            <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.48" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <g id="scratch-heart-shimmer" clip-path="url(#scratchHeartClip)">
+          <rect
+            class="scratch-shimmer-band"
+            x="-120"
+            y="0"
+            width="110"
+            height="288"
+            fill="url(#scratchShimmerGrad)"
+          />
+        </g>
         <path
           id="scratch-heart-outline"
+          class="scratch-outline-path"
           d="M155 268 C155 268 24 192 24 98 C24 48 62 16 106 16 C129 16 146 28 155 46 C164 28 181 16 204 16 C248 16 286 48 286 98 C286 192 155 268 155 268 Z"
           fill="none"
           stroke="#9E636E"
@@ -133,6 +156,8 @@ const confettiPieces = [
 
     <p
       id="scratch-hint"
+      data-reveal="up"
+      style="--reveal-delay: 220ms;"
       class="mt-3 font-serif italic text-xs sm:text-sm text-taupe/85 transition-opacity duration-500"
     >
       Rub the heart softly to reveal our wedding date
@@ -150,6 +175,102 @@ const confettiPieces = [
 </section>
 
 <style>
+  /* Entrance choreography when #save-the-date scrolls into view */
+  .scratch-divider-line {
+    transform: scaleX(0);
+    transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1) 160ms;
+  }
+
+  .scratch-divider-left {
+    transform-origin: right center;
+  }
+
+  .scratch-divider-right {
+    transform-origin: left center;
+  }
+
+  .scratch-divider-heart {
+    opacity: 0;
+    transform: scale(0.5);
+    transition:
+      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+      transform 620ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+  }
+
+  #save-the-date.is-entered .scratch-divider-line {
+    transform: scaleX(1);
+  }
+
+  #save-the-date.is-entered .scratch-divider-heart {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .scratch-heart-stage {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.92);
+    transition:
+      opacity 850ms cubic-bezier(0.22, 1, 0.36, 1) 180ms,
+      transform 950ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+  }
+
+  #save-the-date.is-entered .scratch-heart-stage {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  #save-the-date.is-entered .scratch-heart-stage:not(.is-interacted) {
+    animation: scratchHeartBreath 3.4s ease-in-out 1200ms infinite;
+  }
+
+  @keyframes scratchHeartBreath {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(0, -2px, 0) scale(1.022);
+    }
+  }
+
+  .scratch-outline-path {
+    stroke-dasharray: 840;
+    stroke-dashoffset: 840;
+    transition: stroke-dashoffset 1450ms cubic-bezier(0.22, 1, 0.36, 1) 240ms;
+  }
+
+  #save-the-date.is-entered .scratch-outline-path {
+    stroke-dashoffset: 0;
+  }
+
+  .scratch-shimmer-band {
+    opacity: 0;
+    transform: translateX(0);
+  }
+
+  #save-the-date.is-entered .scratch-heart-stage:not(.is-interacted) .scratch-shimmer-band {
+    animation: scratchShimmerSweep 4.2s cubic-bezier(0.37, 0, 0.63, 1) 1100ms infinite;
+  }
+
+  @keyframes scratchShimmerSweep {
+    0% {
+      opacity: 0;
+      transform: translateX(0);
+    }
+    12% {
+      opacity: 1;
+    }
+    42% {
+      opacity: 1;
+      transform: translateX(460px);
+    }
+    48%,
+    100% {
+      opacity: 0;
+      transform: translateX(460px);
+    }
+  }
+
   .scratch-canvas {
     transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -186,6 +307,21 @@ const confettiPieces = [
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .scratch-divider-line,
+    .scratch-divider-heart,
+    .scratch-heart-stage,
+    .scratch-outline-path {
+      opacity: 1 !important;
+      transform: none !important;
+      stroke-dashoffset: 0 !important;
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .scratch-shimmer-band {
+      display: none !important;
+    }
+
     .scratch-canvas {
       transition: none !important;
     }
@@ -200,10 +336,32 @@ const confettiPieces = [
   const HEART_PATH =
     'M155 268 C155 268 24 192 24 98 C24 48 62 16 106 16 C129 16 146 28 155 46 C164 28 181 16 204 16 C248 16 286 48 286 98 C286 192 155 268 155 268 Z';
 
+  const section = document.getElementById('save-the-date');
+  const stage = document.getElementById('scratch-heart-card');
   const canvas = document.getElementById('scratch-heart-canvas') as HTMLCanvasElement | null;
   const confetti = document.getElementById('scratch-confetti');
   const hint = document.getElementById('scratch-hint');
   const revealBtn = document.getElementById('scratch-reveal-btn');
+
+  // One-shot scroll-in entrance animation for the Save the Date heart section
+  if (section) {
+    const enterSection = () => section.classList.add('is-entered');
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    if (reduce || !('IntersectionObserver' in window)) {
+      enterSection();
+    } else {
+      const obs = new IntersectionObserver(
+        (entries, observer) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            enterSection();
+            observer.disconnect();
+          }
+        },
+        { threshold: 0.14, rootMargin: '0px 0px -6% 0px' }
+      );
+      obs.observe(section);
+    }
+  }
 
   if (canvas) {
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -277,6 +435,7 @@ const confettiPieces = [
       if (revealed) return;
       revealed = true;
       isDrawing = false;
+      stage?.classList.add('is-interacted');
       canvas.classList.add('is-revealed');
       if (hint) {
         hint.textContent = 'Save the date — we cannot wait to celebrate with you!';
@@ -339,6 +498,7 @@ const confettiPieces = [
         return;
       }
       isDrawing = true;
+      stage?.classList.add('is-interacted');
       lastPoint = null;
       canvas.setPointerCapture(event.pointerId);
       scratchAt(getCanvasPoint(event));
