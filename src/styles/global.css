@@ -499,12 +499,14 @@
 }
 
 .ambient-sway-top {
+  transform: translate3d(-50%, 0, 0);
   transform-origin: top center;
   animation: greenerySwayTop 8.2s ease-in-out infinite;
 }
 
 .ambient-sway-bottom {
-  transform-origin: bottom center;
+  transform: translate3d(-50%, 0, 0) scaleY(-1);
+  transform-origin: center center;
   animation: greenerySwayBottom 8.8s ease-in-out infinite;
 }
 

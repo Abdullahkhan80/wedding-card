@@ -172,7 +172,7 @@ export const weddingData: WeddingConfig = {
   couple: {
     groomFullName: 'Qaiser Iqbal',
     groomFirstName: 'Qaiser',
-    brideFullName: 'Rimsha',
+    brideFullName: 'Rimsha Rauf',
     brideFirstName: 'Rimsha',
     displayTitle: 'Rimsha & Qaiser',
     groomParents: 'The Groom’s Family',
