@@ -1,0 +1,129 @@
+---
+import { weddingData } from '../data/wedding';
+import greeneryGarland from '../assets/greenery-garland.jpg';
+
+const { hero } = weddingData;
+---
+
+<section
+  id="countdown"
+  class="relative overflow-hidden bg-cream pt-20 sm:pt-28 pb-20 sm:pb-24 px-5"
+>
+  <!-- Cascading top botanical garland matching the reference video -->
+  <img
+    src={greeneryGarland.src}
+    alt=""
+    aria-hidden="true"
+    width="1344"
+    height="756"
+    loading="lazy"
+    decoding="async"
+    class="pointer-events-none garland-blend select-none absolute top-0 left-1/2 -translate-x-1/2 w-[114%] min-w-[640px] max-w-[1360px] h-auto object-contain opacity-95"
+    style="mask-image: linear-gradient(180deg, black 55%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, black 55%, transparent 100%);"
+  />
+
+  <div class="relative z-10 max-w-2xl mx-auto text-center mt-6 sm:mt-10">
+    <h2 data-reveal="up" class="font-script text-5xl sm:text-6xl font-normal text-olive-ink leading-tight">
+      Countdown
+    </h2>
+    <p
+      data-reveal="up"
+      style="--reveal-delay: 70ms;"
+      class="mt-2 font-serif text-[11px] sm:text-xs uppercase tracking-[0.28em] text-taupe"
+    >
+      {hero.countdownHeading}
+    </p>
+
+    <div
+      id="nikah-countdown"
+      data-target={hero.countdownTargetIso}
+      style="contain: layout style;"
+      class="mt-9 sm:mt-11 grid grid-cols-4 gap-2 sm:gap-6 max-w-md sm:max-w-lg mx-auto"
+      role="timer"
+      aria-live="off"
+      aria-label="Countdown to the Nikah ceremony"
+    >
+      <div data-reveal="up" style="--reveal-delay: 120ms;" class="text-center">
+        <p id="cd-days" class="inline-block min-w-[2ch] font-serif text-4xl sm:text-5xl font-light text-olive-ink tabular-nums leading-none">
+          --
+        </p>
+        <p class="mt-2.5 font-serif text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-taupe">
+          Days
+        </p>
+      </div>
+      <div data-reveal="up" style="--reveal-delay: 180ms;" class="text-center">
+        <p id="cd-hours" class="inline-block min-w-[2ch] font-serif text-4xl sm:text-5xl font-light text-olive-ink tabular-nums leading-none">
+          --
+        </p>
+        <p class="mt-2.5 font-serif text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-taupe">
+          Hours
+        </p>
+      </div>
+      <div data-reveal="up" style="--reveal-delay: 240ms;" class="text-center">
+        <p id="cd-minutes" class="inline-block min-w-[2ch] font-serif text-4xl sm:text-5xl font-light text-olive-ink tabular-nums leading-none">
+          --
+        </p>
+        <p class="mt-2.5 font-serif text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-taupe">
+          Minutes
+        </p>
+      </div>
+      <div data-reveal="up" style="--reveal-delay: 300ms;" class="text-center">
+        <p id="cd-seconds" class="inline-block min-w-[2ch] font-serif text-4xl sm:text-5xl font-light text-olive-ink tabular-nums leading-none">
+          --
+        </p>
+        <p class="mt-2.5 font-serif text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-taupe">
+          Seconds
+        </p>
+      </div>
+    </div>
+
+    <p id="cd-complete" class="hidden mt-6 font-serif italic text-xl text-olive">
+      The blessed day has arrived — Alhamdulillah.
+    </p>
+  </div>
+</section>
+
+<script>
+  const container = document.getElementById('nikah-countdown');
+  const daysEl = document.getElementById('cd-days');
+  const hoursEl = document.getElementById('cd-hours');
+  const minsEl = document.getElementById('cd-minutes');
+  const secsEl = document.getElementById('cd-seconds');
+  const completeEl = document.getElementById('cd-complete');
+
+  const targetIso = container?.dataset.target;
+  const targetMs = targetIso ? new Date(targetIso).getTime() : NaN;
+
+  if (container && !Number.isNaN(targetMs)) {
+    const pad = (n: number) => String(n).padStart(2, '0');
+
+    const tick = () => {
+      const diff = targetMs - Date.now();
+      if (diff <= 0) {
+        if (daysEl) daysEl.textContent = '00';
+        if (hoursEl) hoursEl.textContent = '00';
+        if (minsEl) minsEl.textContent = '00';
+        if (secsEl) secsEl.textContent = '00';
+        completeEl?.classList.remove('hidden');
+        return false;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      if (daysEl) daysEl.textContent = String(days);
+      if (hoursEl) hoursEl.textContent = pad(hours);
+      if (minsEl) minsEl.textContent = pad(mins);
+      if (secsEl) secsEl.textContent = pad(secs);
+      return true;
+    };
+
+    if (tick()) {
+      const timerId = window.setInterval(() => {
+        if (!tick()) window.clearInterval(timerId);
+      }, 1000);
+    }
+  }
+</script>

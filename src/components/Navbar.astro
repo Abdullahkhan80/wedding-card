@@ -1,0 +1,67 @@
+---
+import { weddingData } from '../data/wedding';
+
+const { couple } = weddingData;
+const navItems = [
+  { href: '#invitation', label: 'Invitation' },
+  { href: '#events', label: 'Events' },
+  { href: '#rsvp', label: 'RSVP' },
+];
+---
+
+<nav
+  id="site-nav"
+  aria-label="Primary wedding navigation"
+  class="fixed top-0 inset-x-0 z-30 -translate-y-full opacity-0 transition-all duration-500 border-b border-champagne/50 bg-ivory/95 backdrop-blur-sm"
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+    <a
+      href="#top"
+      class="font-serif text-lg sm:text-xl font-semibold tracking-wide text-espresso shrink-0 hover:text-antique-gold transition-colors"
+    >
+      {couple.groomFirstName.charAt(0)} <span class="text-antique-gold font-normal">&amp;</span> {couple.brideFirstName.charAt(0)}
+    </a>
+
+    <ul class="flex items-center gap-3 sm:gap-7 overflow-x-auto no-scrollbar">
+      {navItems.map((item) => (
+        <li class="shrink-0">
+          <a
+            href={item.href}
+            class="font-label text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] text-espresso/80 hover:text-antique-gold transition-colors whitespace-nowrap"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
+
+<script>
+  const nav = document.getElementById('site-nav');
+  const hero = document.getElementById('top');
+
+  if (nav && hero) {
+    const updateNav = () => {
+      const threshold = hero.offsetHeight * 0.6;
+      const shouldShow = window.scrollY > threshold;
+      nav.classList.toggle('-translate-y-full', !shouldShow);
+      nav.classList.toggle('opacity-0', !shouldShow);
+      nav.classList.toggle('translate-y-0', shouldShow);
+      nav.classList.toggle('opacity-100', shouldShow);
+    };
+
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+  }
+</script>

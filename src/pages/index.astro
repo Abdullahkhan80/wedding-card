@@ -2,41 +2,37 @@
 import Layout from '../layouts/Layout.astro';
 import WelcomeScreen from '../components/WelcomeScreen.jsx';
 import HeroSection from '../components/HeroSection.astro';
-import InvitationSection from '../components/InvitationSection.astro';
+import CountdownSection from '../components/CountdownSection.astro';
+import VenueSection from '../components/VenueSection.astro';
 import EventsSection from '../components/EventsSection.astro';
-import StorySection from '../components/StorySection.astro';
-import GallerySection from '../components/GallerySection.astro';
+import InvitationSection from '../components/InvitationSection.astro';
 import RsvpSection from '../components/RsvpSection.astro';
-import PackagesSection from '../components/PackagesSection.astro';
 import FooterSection from '../components/FooterSection.astro';
 import { weddingData } from '../data/wedding';
+import envelopePaper from '../assets/envelope-paper.jpg';
+import greeneryGarland from '../assets/greenery-garland.jpg';
 
-const { welcome, hero, couple } = weddingData;
+const { welcome, couple } = weddingData;
 ---
 
-<Layout>
+<Layout preloadEnvelopeUrl={envelopePaper.src}>
   <WelcomeScreen
     client:load
     enabled={welcome.enabled}
-    bismillahArabic={hero.bismillahArabic}
-    eyebrow={welcome.eyebrow}
     coupleTitle={couple.displayTitle}
-    coupleFullNames={`${couple.brideFullName} & ${couple.groomFullName}`}
-    monogram={`${couple.brideFirstName.charAt(0)} & ${couple.groomFirstName.charAt(0)}`}
-    dateDisplay={hero.weddingDateDisplay}
-    cityDisplay={hero.weddingCityDisplay}
-    subtitle={welcome.subtitle}
-    ctaLabel={welcome.ctaLabel}
-    colors={welcome.colors}
+    brideFirstName={couple.brideFirstName}
+    groomFirstName={couple.groomFirstName}
+    ctaLabel="Tap to Open"
+    paperTextureUrl={envelopePaper.src}
+    greeneryGarlandUrl={greeneryGarland.src}
   />
   <main>
     <HeroSection />
-    <InvitationSection />
+    <CountdownSection />
+    <VenueSection />
     <EventsSection />
-    <StorySection />
-    <GallerySection />
+    <InvitationSection />
     <RsvpSection />
-    <PackagesSection />
   </main>
   <FooterSection />
 </Layout>

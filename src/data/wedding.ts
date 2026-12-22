@@ -18,29 +18,6 @@ export interface WeddingEvent {
   calendarDescription: string;
 }
 
-export interface StoryMilestone {
-  step: string;
-  title: string;
-  date: string;
-  description: string;
-}
-
-export interface GalleryPhoto {
-  url: string;
-  alt: string;
-  caption: string;
-}
-
-export interface ServicePackage {
-  id: string;
-  name: string;
-  price: string;
-  popular?: boolean;
-  tagline: string;
-  features: string[];
-  ctaLabel: string;
-}
-
 export interface HelpContact {
   name: string;
   phoneDisplay: string;
@@ -72,8 +49,6 @@ export interface WeddingConfig {
   contact: {
     /** Include country code, e.g. "+92 300 1234567" */
     whatsappNumber: string;
-    orderInquiryPrefill: string;
-    floatingCtaLabel: string;
     helpHeading: string;
     helpContacts: HelpContact[];
   };
@@ -93,7 +68,6 @@ export interface WeddingConfig {
     backgroundImageUrl: string;
     backgroundImageAlt: string;
     rsvpButtonLabel: string;
-    orderButtonLabel: string;
     poeticLine: string;
     scrollCueLabel: string;
     /** Target Nikah ISO timestamp with PKT (+05:00) offset for the live countdown */
@@ -114,18 +88,6 @@ export interface WeddingConfig {
     subheading: string;
   };
   events: WeddingEvent[];
-  storySection: {
-    sectionLabel: string;
-    heading: string;
-    subheading: string;
-  };
-  story: StoryMilestone[];
-  gallerySection: {
-    sectionLabel: string;
-    heading: string;
-    subheading: string;
-  };
-  gallery: GalleryPhoto[];
   rsvpSection: {
     sectionLabel: string;
     heading: string;
@@ -134,13 +96,6 @@ export interface WeddingConfig {
     successTitle: string;
     successBody: string;
   };
-  packagesSection: {
-    sectionLabel: string;
-    heading: string;
-    subheading: string;
-    note: string;
-  };
-  packages: ServicePackage[];
   footer: {
     madeWithLoveText: string;
     celebrationDates: string;
@@ -226,9 +181,6 @@ export const weddingData: WeddingConfig = {
   },
   contact: {
     whatsappNumber: '+92 306 9816934',
-    orderInquiryPrefill:
-      'Assalam-o-Alaikum! I saw the Rimsha & Qaiser wedding website demo from Your Brand Name and would like to order a personalized digital wedding invitation for our upcoming wedding.',
-    floatingCtaLabel: 'WhatsApp Par Order Karein',
     helpHeading: 'For Help & Information',
     helpContacts: [
       {
@@ -263,7 +215,6 @@ export const weddingData: WeddingConfig = {
     backgroundImageAlt:
       'Silhouette of bride and groom holding hands beneath a floral arch at sunset',
     rsvpButtonLabel: 'RSVP Karein',
-    orderButtonLabel: 'WhatsApp Par Order Karein',
     poeticLine:
       'Two hearts joined in faith, gratitude, and families’ prayers — join us as we begin our forever.',
     scrollCueLabel: 'Scroll to Explore Celebrations',
@@ -319,71 +270,6 @@ export const weddingData: WeddingConfig = {
         'Baraat reception of Rimsha & Qaiser Iqbal at Usmania Restaurant & Wedding Marque, Nowshera Hakimabad (1:00 PM – 4:00 PM).',
     },
   ],
-  storySection: {
-    sectionLabel: 'Journey Together',
-    heading: 'Our Story',
-    subheading: 'Three quiet chapters that brought two families together into one.',
-  },
-  story: [
-    {
-      step: '01',
-      title: 'First Meeting',
-      date: 'Spring 2025 • Lahore',
-      description:
-        'An ordinary family dinner turned unforgettable over endless cups of Kashmiri chai and effortless laughter.',
-    },
-    {
-      step: '02',
-      title: 'Engagement',
-      date: 'Winter 2025 • Islamabad',
-      description:
-        'Surrounded by elders’ duas and warm candlelight, our families exchanged rings and sealed a promise for life.',
-    },
-    {
-      step: '03',
-      title: 'The Proposal',
-      date: 'Autumn 2026 • Margalla Hills',
-      description:
-        'Under golden sunset skies overlooking the hills, a heartfelt question was met with the happiest yes.',
-    },
-  ],
-  gallerySection: {
-    sectionLabel: 'Captured Moments',
-    heading: 'Wedding Gallery',
-    subheading: 'Tap any portrait or detail to view it in full screen.',
-  },
-  gallery: [
-    {
-      url: 'https://images.unsplash.com/photo-1621801306185-8c0ccf9c8eb8?auto=format&fit=crop&w=1200&q=80',
-      alt: 'Couple holding hands adorned with intricate bridal mehndi patterns',
-      caption: 'Intricate Mehndi & Hand in Hand',
-    },
-    {
-      url: 'https://images.unsplash.com/photo-1683912832326-fdc7912cf195?auto=format&fit=crop&w=1200&q=80',
-      alt: 'Bridal hands wearing traditional gold bangles and henna artistry',
-      caption: 'Heirloom Bangles & Bridal Henna',
-    },
-    {
-      url: 'https://images.unsplash.com/photo-1786423758236-c1a7bb5bb8c4?auto=format&fit=crop&w=1200&q=80',
-      alt: 'Marigold garlands and traditional bridal floral details',
-      caption: 'Marigold Glow & Floral Traditions',
-    },
-    {
-      url: 'https://images.unsplash.com/photo-1742891603141-95b87334ce00?auto=format&fit=crop&w=1200&q=80',
-      alt: 'South Asian bride in embroidered wedding attire',
-      caption: 'Timeless Bridal Grace',
-    },
-    {
-      url: 'https://images.unsplash.com/photo-1757598077205-69a927f0240f?auto=format&fit=crop&w=1200&q=80',
-      alt: 'Bride in ornate traditional crimson and gold wedding ensemble',
-      caption: 'Crimson, Gold & Heritage Craft',
-    },
-    {
-      url: 'https://images.unsplash.com/photo-1689030519538-ca389eaefb09?auto=format&fit=crop&w=1200&q=80',
-      alt: 'Wedding rings resting on soft rose petals',
-      caption: 'Rings of Forever',
-    },
-  ],
   rsvpSection: {
     sectionLabel: 'Confirm Your Presence',
     heading: 'RSVP Karein',
@@ -394,60 +280,6 @@ export const weddingData: WeddingConfig = {
     successBody:
       'Your RSVP details have been prepared in WhatsApp. Please tap send in WhatsApp to notify the host family directly.',
   },
-  packagesSection: {
-    sectionLabel: 'For Couples & Wedding Planners',
-    heading: 'Order Your Own Personalized Wedding Invitation',
-    subheading:
-      'Your names, your events, your unique design — crafted by Your Brand Name for modern Pakistani weddings.',
-    note: 'Every invitation is tailored in Urdu & English and delivered ready to share on WhatsApp.',
-  },
-  packages: [
-    {
-      id: 'digital-card',
-      name: 'Digital Card',
-      price: 'Rs 2,999',
-      popular: false,
-      tagline: 'Sleek single-screen invitation card ready for WhatsApp sharing.',
-      features: [
-        'Custom portrait & blush-gold design',
-        'Mehndi, Nikah, Baraat & Walima details',
-        'Clickable Google Maps venue pin',
-        'High-res PDF & mobile image formats',
-        '48-hour express delivery',
-      ],
-      ctaLabel: 'WhatsApp Par Order Karein',
-    },
-    {
-      id: 'wedding-website',
-      name: 'Wedding Website',
-      price: 'Rs 7,999',
-      popular: true,
-      tagline: 'Full interactive invitation experience just like this live demo.',
-      features: [
-        'Custom link with couple names & story',
-        'Live Nikah countdown & 4 event cards',
-        'Google Maps & Add to Calendar buttons',
-        'WhatsApp RSVP form & photo gallery',
-        'Bilingual English & Urdu invitation copy',
-      ],
-      ctaLabel: 'WhatsApp Par Order Karein',
-    },
-    {
-      id: 'website-plus-video',
-      name: 'Website + Video',
-      price: 'Rs 14,999',
-      popular: false,
-      tagline: 'Complete luxury digital suite with animated invitation reel.',
-      features: [
-        'Everything in the Wedding Website package',
-        'Custom 45s HD animated invite video',
-        'Matching WhatsApp status & reel cut',
-        'Custom background nasheed or music sync',
-        'Priority 1-on-1 concierge revisions',
-      ],
-      ctaLabel: 'WhatsApp Par Order Karein',
-    },
-  ],
   footer: {
     madeWithLoveText: 'Made with love',
     celebrationDates: '4 January 2027 • 1:00 PM – 4:00 PM • Nowshera Hakimabad',

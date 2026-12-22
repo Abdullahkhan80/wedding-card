@@ -5,54 +5,66 @@ import OrnamentDivider from './OrnamentDivider.astro';
 const { invitation, couple } = weddingData;
 ---
 
-<section id="invitation" class="relative py-16 sm:py-24 px-5 bg-ivory bg-jali-pattern">
-  <div class="max-w-3xl mx-auto reveal">
-    <div class="relative rounded-3xl border border-gold/40 bg-ivory/95 px-6 py-10 sm:px-12 sm:py-14 shadow-sm text-center">
-      <!-- Corner Gold Accents -->
-      <span class="pointer-events-none absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-gold/60 rounded-tl-md" aria-hidden="true"></span>
-      <span class="pointer-events-none absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-gold/60 rounded-tr-md" aria-hidden="true"></span>
-      <span class="pointer-events-none absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-gold/60 rounded-bl-md" aria-hidden="true"></span>
-      <span class="pointer-events-none absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-gold/60 rounded-br-md" aria-hidden="true"></span>
+<section id="invitation" class="relative py-16 sm:py-24 px-5 bg-cream">
+  <div class="max-w-2xl mx-auto">
+    <div class="relative rounded-[2rem] border border-sage-line/70 bg-blush-soft/75 px-7 py-12 sm:px-14 sm:py-16 text-center shadow-[0_12px_40px_rgba(82,103,62,0.06)]">
+      <!-- Subtle inner hairline frame -->
+      <span
+        class="pointer-events-none absolute inset-3 rounded-[1.5rem] border border-sage-line/45"
+        aria-hidden="true"
+      ></span>
 
-      <p class="text-xs uppercase tracking-[0.25em] text-maroon font-medium">
-        {invitation.sectionLabel}
-      </p>
-      <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-emerald">
-        {invitation.heading}
-      </h2>
+      <div class="relative z-10">
+        <div data-reveal="up">
+          <p class="font-serif text-[11px] uppercase tracking-[0.28em] text-taupe">
+            {invitation.sectionLabel}
+          </p>
+          <h2 class="mt-2 font-script text-5xl sm:text-6xl font-normal text-olive-ink leading-tight">
+            {invitation.heading}
+          </h2>
 
-      <OrnamentDivider />
+          <OrnamentDivider />
+        </div>
 
-      <!-- Parents' Names -->
-      <div class="mt-5 space-y-2">
-        <p class="font-serif text-lg sm:text-xl text-emerald font-semibold">
-          {couple.brideParents} <span class="text-gold font-normal px-1">&amp;</span> {couple.groomParents}
+        <!-- Parents' Names & Couple -->
+        <div data-reveal="up" style="--reveal-delay: 80ms;" class="mt-6 space-y-2.5">
+          <p class="font-serif text-lg sm:text-xl text-olive-ink font-medium tracking-wide">
+            {couple.brideParents}
+            <span class="font-script text-2xl text-sage px-1.5">&amp;</span>
+            {couple.groomParents}
+          </p>
+          <p class="font-serif text-[11px] sm:text-xs uppercase tracking-[0.22em] text-taupe">
+            {invitation.parentsConnector}
+          </p>
+          <p class="pt-2 font-script text-4xl sm:text-5xl text-olive font-normal leading-tight">
+            {couple.brideFullName} &amp; {couple.groomFullName}
+          </p>
+        </div>
+
+        <!-- English Invitation Message -->
+        <p
+          data-reveal="up"
+          style="--reveal-delay: 160ms;"
+          class="mt-7 font-serif text-base sm:text-lg leading-relaxed text-olive-ink/85 max-w-lg mx-auto"
+        >
+          {invitation.englishMessage}
         </p>
-        <p class="text-xs sm:text-sm uppercase tracking-[0.18em] text-muted">
-          {invitation.parentsConnector}
-        </p>
-        <p class="pt-1 font-serif text-2xl sm:text-3xl text-maroon font-semibold">
-          {couple.brideFullName} <span class="text-gold font-normal">&amp;</span> {couple.groomFullName}
-        </p>
+
+        <!-- Single Line in Urdu -->
+        <div data-reveal="up" style="--reveal-delay: 230ms;">
+          <p
+            class="mt-7 pt-6 border-t border-sage-line/60 font-arabic text-xl sm:text-2xl text-olive leading-loose"
+            dir="rtl"
+            lang="ur"
+          >
+            {invitation.urduLine}
+          </p>
+
+          <p class="mt-3 font-serif italic text-sm sm:text-base text-taupe">
+            {invitation.closingNote}
+          </p>
+        </div>
       </div>
-
-      <!-- English Invitation Message -->
-      <p class="mt-6 text-sm sm:text-base leading-relaxed text-ink/85 max-w-2xl mx-auto">
-        {invitation.englishMessage}
-      </p>
-
-      <!-- Single Line in Urdu -->
-      <p
-        class="mt-6 pt-5 border-t border-gold/30 text-lg sm:text-xl text-emerald font-medium leading-loose"
-        dir="rtl"
-        lang="ur"
-      >
-        {invitation.urduLine}
-      </p>
-
-      <p class="mt-3 text-xs sm:text-sm italic text-muted">
-        {invitation.closingNote}
-      </p>
     </div>
   </div>
 </section>

@@ -1,0 +1,104 @@
+---
+import { weddingData, buildGoogleCalendarUrl } from '../data/wedding';
+import floralUrn from '../assets/floral-urn.jpg';
+
+const { events, couple } = weddingData;
+const primaryEvent = events[0];
+const calendarUrl = primaryEvent
+  ? buildGoogleCalendarUrl(primaryEvent, couple.displayTitle)
+  : '#';
+const mapsUrl = primaryEvent?.mapsUrl || '#';
+const venueName = primaryEvent?.venue || 'Usmania Restaurant & Wedding Marque';
+const venueCity = primaryEvent?.city || 'Nowshera Hakimabad';
+const embedQuery = encodeURIComponent(`${venueName}, ${venueCity}`);
+const mapEmbedUrl = `https://maps.google.com/maps?q=${embedQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+---
+
+<section id="venue" class="relative bg-cream pb-16 sm:pb-24 px-4 sm:px-6 overflow-x-clip">
+  <!-- Signature Deep Olive-Green Arch Card (pixel-matched #52673E to floral urn illustration) -->
+  <div
+    data-reveal="up"
+    class="relative max-w-[460px] mx-auto bg-olive text-cream rounded-t-[230px] sm:rounded-t-[260px] rounded-b-3xl pt-20 sm:pt-24 pb-10 px-6 sm:px-9 text-center shadow-[0_18px_38px_rgba(62,78,47,0.16)] overflow-hidden"
+  >
+    <!-- Delicate hairline inner arch border -->
+    <div
+      class="pointer-events-none absolute inset-3 rounded-t-[220px] sm:rounded-t-[250px] rounded-b-2xl border border-cream/20"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10">
+      <h2 class="font-script text-5xl sm:text-6xl font-normal text-cream leading-tight">
+        The Venue
+      </h2>
+      <p class="mt-1.5 font-serif text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-cream/80">
+        Where we&rsquo;ll celebrate our love
+      </p>
+
+      <p class="mt-5 font-serif italic text-2xl sm:text-[1.7rem] text-cream leading-snug">
+        {venueName}
+      </p>
+      <p class="mt-1 font-serif text-sm sm:text-base tracking-[0.14em] uppercase text-cream/80">
+        {venueCity}
+      </p>
+
+      <!-- Rounded Map Preview Frame (fade-only so iframe interaction is never impacted by transform) -->
+      <div
+        data-reveal="fade"
+        style="--reveal-delay: 100ms;"
+        class="mt-7 rounded-2xl overflow-hidden border border-cream/35 bg-cream shadow-md min-h-[190px] sm:min-h-[210px]"
+      >
+        <iframe
+          title={`Map location of ${venueName}, ${venueCity}`}
+          src={mapEmbedUrl}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="w-full h-[190px] sm:h-[210px] border-0 block"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <!-- Stacked Pill CTAs matching reference video -->
+      <div class="mt-6 flex flex-col gap-3">
+        <div data-reveal="fade" style="--reveal-delay: 160ms;">
+          <a
+            href={calendarUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-press btn-press-light w-full inline-flex items-center justify-center rounded-full bg-cream px-6 py-3 font-serif text-xs sm:text-[13px] font-medium uppercase tracking-[0.24em] text-olive-deep shadow-sm hover:bg-blush-soft"
+          >
+            Add to Calendar
+          </a>
+        </div>
+        <div data-reveal="fade" style="--reveal-delay: 220ms;">
+          <a
+            href={mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-press btn-press-light w-full inline-flex items-center justify-center rounded-full border border-cream/70 bg-transparent px-6 py-3 font-serif text-xs sm:text-[13px] font-medium uppercase tracking-[0.24em] text-cream hover:bg-cream/12"
+          >
+            Get Directions
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cream Stone Floral Urn Illustration seamlessly melted into #52673E olive background -->
+    <div
+      data-reveal="fade"
+      style="--reveal-delay: 180ms;"
+      class="relative z-10 mt-6 flex justify-end -mb-5 -mr-2 sm:-mr-3 pointer-events-none select-none"
+    >
+      <img
+        src={floralUrn.src}
+        alt=""
+        aria-hidden="true"
+        width="864"
+        height="1152"
+        loading="lazy"
+        decoding="async"
+        class="w-[155px] sm:w-[175px] aspect-[3/4] h-auto object-contain"
+        style="mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, black 60%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, black 60%, transparent 100%);"
+      />
+    </div>
+  </div>
+</section>

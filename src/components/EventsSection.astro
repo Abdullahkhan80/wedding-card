@@ -1,169 +1,128 @@
 ---
 import { weddingData, buildGoogleCalendarUrl } from '../data/wedding';
-import OrnamentDivider from './OrnamentDivider.astro';
+import greeneryGarland from '../assets/greenery-garland.jpg';
 
-const { eventsSection, events, couple } = weddingData;
-
-const accentStyles = {
-  emerald: {
-    bar: 'bg-emerald',
-    badge: 'bg-emerald/10 text-emerald border-emerald/25',
-    iconWrap: 'bg-emerald text-gold-light',
-  },
-  gold: {
-    bar: 'bg-gold',
-    badge: 'bg-gold/15 text-maroon border-gold/40',
-    iconWrap: 'bg-emerald-dark text-gold',
-  },
-  maroon: {
-    bar: 'bg-maroon',
-    badge: 'bg-maroon/10 text-maroon border-maroon/25',
-    iconWrap: 'bg-maroon text-gold-light',
-  },
-};
+const { eventsSection, events, couple, hero } = weddingData;
 ---
 
-<section id="events" class="py-16 sm:py-24 px-5 bg-ivory-deep/65">
-  <div class="max-w-5xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto reveal">
-      <p class="text-xs uppercase tracking-[0.25em] text-maroon font-medium">
+<section
+  id="events"
+  class="relative overflow-hidden bg-blush pt-24 sm:pt-32 pb-20 sm:pb-28 px-5"
+>
+  <!-- Subtle flowing sheer ivory curtains backdrop -->
+  <div
+    class="pointer-events-none absolute inset-0"
+    style="background: radial-gradient(circle at 50% 50%, #FCF6F4 0%, #F5E7E5 70%, #EFE0DD 100%);"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute inset-y-0 left-0 w-[24%] opacity-65"
+    style="background: repeating-linear-gradient(93deg, rgba(255,255,255,0.5) 0px, rgba(255,255,255,0.5) 16px, rgba(215,198,194,0.16) 32px, transparent 50px); mask-image: linear-gradient(90deg, black 0%, transparent 100%); -webkit-mask-image: linear-gradient(90deg, black 0%, transparent 100%);"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute inset-y-0 right-0 w-[24%] opacity-65 scale-x-[-1]"
+    style="background: repeating-linear-gradient(93deg, rgba(255,255,255,0.5) 0px, rgba(255,255,255,0.5) 16px, rgba(215,198,194,0.16) 32px, transparent 50px); mask-image: linear-gradient(90deg, black 0%, transparent 100%); -webkit-mask-image: linear-gradient(90deg, black 0%, transparent 100%);"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Lush cascading top greenery garland -->
+  <img
+    src={greeneryGarland.src}
+    alt=""
+    aria-hidden="true"
+    width="1344"
+    height="756"
+    loading="lazy"
+    decoding="async"
+    class="pointer-events-none garland-blend select-none absolute top-0 left-1/2 -translate-x-1/2 w-[114%] min-w-[640px] max-w-[1360px] h-auto object-contain opacity-95"
+    style="mask-image: linear-gradient(180deg, black 55%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, black 55%, transparent 100%);"
+  />
+
+  <div class="relative z-10 max-w-xl mx-auto">
+    <!-- Section Heading -->
+    <div data-reveal="up" class="text-center mt-4 sm:mt-8">
+      <p class="font-serif text-[11px] uppercase tracking-[0.28em] text-taupe">
         {eventsSection.sectionLabel}
       </p>
-      <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-emerald">
-        {eventsSection.heading}
+      <h2 class="mt-1 font-script text-5xl sm:text-6xl font-normal text-olive-ink leading-tight">
+        Wedding Day
       </h2>
-      <OrnamentDivider />
-      <p class="text-sm sm:text-base text-muted leading-relaxed">
+      <p class="mt-1 font-serif text-xs sm:text-sm uppercase tracking-[0.26em] text-taupe">
+        {hero.weddingDateDisplay}
+      </p>
+      <p class="mt-4 font-serif italic text-sm sm:text-base text-taupe leading-relaxed max-w-md mx-auto">
         {eventsSection.subheading}
       </p>
     </div>
 
-    <div class="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-      {
-        events.map((event) => {
-          const style = accentStyles[event.accent];
-          const calendarUrl = buildGoogleCalendarUrl(event, couple.displayTitle);
+    <!-- Vertical Editorial Timeline (Matching reference video at 00:12–00:13) -->
+    <div class="relative mt-12 sm:mt-14">
+      <div class="space-y-10 sm:space-y-12">
+        {
+          events.map((event, index) => {
+            const calendarUrl = buildGoogleCalendarUrl(event, couple.displayTitle);
 
-          return (
-            <article class="reveal group relative flex flex-col justify-between rounded-2xl border border-gold/35 bg-ivory shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md overflow-hidden">
-              <!-- Top colored accent bar -->
-              <div class={`h-1.5 w-full ${style.bar}`} aria-hidden="true" />
+            return (
+              <article
+                data-reveal="up"
+                style={`--reveal-delay: ${Math.min(index * 80, 240)}ms;`}
+                class="relative grid grid-cols-[100px_1fr] sm:grid-cols-[130px_1fr] gap-6 sm:gap-9 items-start"
+              >
+                <!-- Left: Time -->
+                <div class="text-right pt-0.5 pr-1">
+                  <p class="font-serif text-lg sm:text-xl font-normal text-olive-ink leading-snug tracking-wide">
+                    {event.timeDisplay}
+                  </p>
+                  <p class="mt-1 font-serif text-[11px] uppercase tracking-[0.18em] text-taupe/85">
+                    {event.dateDisplay}
+                  </p>
+                </div>
 
-              <div class="p-6 sm:p-7 flex-1 flex flex-col">
-                <!-- Header row: Icon + Title -->
-                <div class="flex items-start justify-between gap-4">
-                  <div>
-                    <span
-                      class={`inline-block rounded-full border px-3 py-0.5 text-[11px] font-medium uppercase tracking-wider ${style.badge}`}
-                    >
-                      {event.dateDisplay}
-                    </span>
-                    <h3 class="mt-3 font-serif text-2xl sm:text-3xl font-semibold text-emerald">
-                      {event.name}
-                    </h3>
-                    <p class="mt-1 text-xs sm:text-sm text-maroon font-medium">
-                      {event.subtitle}
-                    </p>
-                  </div>
-
-                  <!-- Event-specific inline SVG icon -->
-                  <div
-                    class={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 shadow-sm ${style.iconWrap}`}
+                <!-- Dot marker + Right: Event Details -->
+                <div class="relative pl-6 sm:pl-8 border-l border-sage-line/80 pb-1">
+                  <span
+                    class="absolute -left-[4.5px] top-2.5 w-2 h-2 rounded-full bg-olive"
                     aria-hidden="true"
-                  >
-                    {event.id === 'mehndi' && (
-                      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                        <path d="M12 3c2.5 3.2 4 6 4 9a4 4 0 1 1-8 0c0-3 1.5-5.8 4-9Z" />
-                        <path d="M12 12v9" stroke-linecap="round" />
-                        <path d="M7 15c-2.5-.5-4-2-4.5-4.5C5 10.5 7 11.5 8.5 13.5" stroke-linecap="round" />
-                        <path d="M17 15c2.5-.5 4-2 4.5-4.5-2.5 0-4.5 1-6 3" stroke-linecap="round" />
-                      </svg>
-                    )}
-                    {event.id === 'nikah' && (
-                      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                        <path d="M12 3l3 4.5L21 9l-4 4.2.8 5.8L12 16.5 6.2 19l.8-5.8L3 9l6-1.5L12 3z" stroke-linejoin="round" />
-                      </svg>
-                    )}
-                    {event.id === 'baraat' && (
-                      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                        <path d="M5 20V11a7 7 0 0 1 14 0v9" stroke-linecap="round" />
-                        <path d="M3 20h18" stroke-linecap="round" />
-                        <path d="M12 4V2" stroke-linecap="round" />
-                        <path d="M9 20v-5a3 3 0 0 1 6 0v5" stroke-linecap="round" />
-                      </svg>
-                    )}
-                    {event.id === 'walima' && (
-                      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                        <path d="M8 21h8" stroke-linecap="round" />
-                        <path d="M12 17v4" stroke-linecap="round" />
-                        <path d="M6 4h12l-1.2 7.2A5 5 0 0 1 12 15.5a5 5 0 0 1-4.8-4.3L6 4Z" stroke-linejoin="round" />
-                        <path d="M9 8h6" stroke-linecap="round" />
-                      </svg>
-                    )}
+                  ></span>
+
+                  <h3 class="font-serif text-xl sm:text-2xl uppercase tracking-[0.16em] text-olive-ink font-medium">
+                    {event.name}
+                  </h3>
+                  <p class="mt-1 font-serif italic text-base text-olive leading-snug">
+                    {event.subtitle}
+                  </p>
+                  <p class="mt-2 font-serif text-sm sm:text-[15px] text-taupe leading-relaxed">
+                    {event.venue}, {event.city}
+                  </p>
+                  <p class="mt-1.5 font-serif text-xs uppercase tracking-[0.16em] text-taupe/90">
+                    Attire: {event.dressCode}
+                  </p>
+
+                  <div class="mt-3.5 flex flex-wrap items-center gap-4">
+                    <a
+                      href={event.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-press inline-block font-serif text-xs uppercase tracking-[0.2em] text-olive underline underline-offset-4 decoration-sage/70 hover:text-olive-deep"
+                    >
+                      Google Maps
+                    </a>
+                    <a
+                      href={calendarUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-press inline-block font-serif text-xs uppercase tracking-[0.2em] text-olive underline underline-offset-4 decoration-sage/70 hover:text-olive-deep"
+                    >
+                      Add to Calendar
+                    </a>
                   </div>
                 </div>
-
-                <!-- Event Metadata -->
-                <dl class="mt-5 space-y-2.5 text-sm text-ink/85 border-t border-gold/25 pt-4">
-                  <div class="flex items-start gap-2.5">
-                    <dt class="sr-only">Time</dt>
-                    <svg class="w-4 h-4 mt-0.5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                      <circle cx="12" cy="12" r="9" />
-                      <path d="M12 7v5l3 2" stroke-linecap="round" />
-                    </svg>
-                    <dd>{event.timeDisplay}</dd>
-                  </div>
-                  <div class="flex items-start gap-2.5">
-                    <dt class="sr-only">Venue</dt>
-                    <svg class="w-4 h-4 mt-0.5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                      <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" />
-                      <circle cx="12" cy="10" r="2.5" />
-                    </svg>
-                    <dd>
-                      <span class="font-medium text-ink">{event.venue}</span>, {event.city}
-                    </dd>
-                  </div>
-                  <div class="flex items-start gap-2.5">
-                    <dt class="sr-only">Attire</dt>
-                    <svg class="w-4 h-4 mt-0.5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                      <path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.2l5-.7L12 3Z" stroke-linejoin="round" />
-                    </svg>
-                    <dd class="text-xs sm:text-sm text-muted">Attire: {event.dressCode}</dd>
-                  </div>
-                </dl>
-
-                <!-- Action Links: Google Maps & Add to Calendar -->
-                <div class="mt-6 pt-4 border-t border-gold/20 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <a
-                    href={event.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald/25 bg-emerald/5 px-4 py-2.5 text-xs sm:text-sm font-medium text-emerald transition hover:bg-emerald hover:text-ivory"
-                  >
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                      <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" />
-                      <circle cx="12" cy="10" r="2.5" />
-                    </svg>
-                    <span>Google Maps</span>
-                  </a>
-                  <a
-                    href={calendarUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-gold/50 bg-gold/10 px-4 py-2.5 text-xs sm:text-sm font-medium text-emerald-dark transition hover:bg-gold hover:text-emerald-dark"
-                  >
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                      <rect x="3" y="4" width="18" height="17" rx="2" />
-                      <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round" />
-                    </svg>
-                    <span>Add to Calendar</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          );
-        })
-      }
+              </article>
+            );
+          })
+        }
+      </div>
     </div>
   </div>
 </section>

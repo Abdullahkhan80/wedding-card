@@ -6,17 +6,20 @@ const { rsvpSection, contact, couple } = weddingData;
 const whatsappDigits = formatWhatsAppDigits(contact.whatsappNumber);
 ---
 
-<section id="rsvp" class="py-16 sm:py-24 px-5 bg-ivory bg-jali-pattern">
-  <div class="max-w-2xl mx-auto reveal">
-    <div class="text-center">
-      <p class="text-xs uppercase tracking-[0.25em] text-maroon font-medium">
+<section id="rsvp" class="py-16 sm:py-24 px-5 bg-blush-soft">
+  <div class="max-w-xl mx-auto">
+    <div data-reveal="up" class="text-center">
+      <p class="font-serif text-[11px] uppercase tracking-[0.28em] text-taupe">
         {rsvpSection.sectionLabel}
       </p>
-      <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-emerald">
-        {rsvpSection.heading}
+      <h2 class="mt-1 font-script text-5xl sm:text-6xl font-normal text-olive-ink leading-tight">
+        RSVP
       </h2>
+      <p class="mt-1 font-serif text-xs sm:text-sm uppercase tracking-[0.24em] text-taupe">
+        {rsvpSection.heading}
+      </p>
       <OrnamentDivider />
-      <p class="text-sm sm:text-base text-muted leading-relaxed">
+      <p class="font-serif text-base text-taupe leading-relaxed">
         {rsvpSection.subheading}
       </p>
     </div>
@@ -26,12 +29,15 @@ const whatsappDigits = formatWhatsAppDigits(contact.whatsappNumber);
       data-whatsapp-digits={whatsappDigits}
       data-couple={couple.displayTitle}
       novalidate
-      class="mt-8 sm:mt-10 rounded-3xl border border-gold/40 bg-ivory p-6 sm:p-9 shadow-sm space-y-5"
+      class="mt-9 rounded-[2rem] border border-sage-line/70 bg-cream/95 p-6 sm:p-10 shadow-[0_12px_40px_rgba(82,103,62,0.06)] space-y-5"
     >
       <!-- Guest Name (Required) -->
-      <div>
-        <label for="rsvp-name" class="block text-sm font-medium text-emerald mb-1.5">
-          Full Name <span class="text-maroon" aria-hidden="true">*</span>
+      <div data-reveal="up">
+        <label
+          for="rsvp-name"
+          class="block font-serif text-xs uppercase tracking-[0.22em] text-olive-ink font-medium mb-2"
+        >
+          Full Name <span class="text-olive" aria-hidden="true">*</span>
         </label>
         <input
           id="rsvp-name"
@@ -40,23 +46,26 @@ const whatsappDigits = formatWhatsAppDigits(contact.whatsappNumber);
           required
           autocomplete="name"
           placeholder="e.g. Bilal Ahmed & Family"
-          class="w-full rounded-xl border border-gold/45 bg-white/80 px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/20"
+          class="w-full rounded-xl border border-sage-line bg-white/80 px-4 py-3 font-serif text-base text-olive-ink placeholder:text-taupe-soft/75 focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/15"
         />
-        <p id="rsvp-name-error" class="mt-1.5 hidden text-xs font-medium text-maroon" role="alert">
+        <p id="rsvp-name-error" class="mt-1.5 hidden font-sans text-xs font-medium text-maroon" role="alert">
           Please enter your name before sending your RSVP.
         </p>
       </div>
 
       <!-- Guests & Attending Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div data-reveal="up" style="--reveal-delay: 80ms;" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label for="rsvp-guests" class="block text-sm font-medium text-emerald mb-1.5">
+          <label
+            for="rsvp-guests"
+            class="block font-serif text-xs uppercase tracking-[0.22em] text-olive-ink font-medium mb-2"
+          >
             Number of Guests
           </label>
           <select
             id="rsvp-guests"
             name="guests"
-            class="w-full rounded-xl border border-gold/45 bg-white/80 px-4 py-3 text-sm text-ink focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/20"
+            class="w-full rounded-xl border border-sage-line bg-white/80 px-4 py-3 font-serif text-base text-olive-ink focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/15"
           >
             <option value="1">1 Guest</option>
             <option value="2" selected>2 Guests</option>
@@ -67,7 +76,9 @@ const whatsappDigits = formatWhatsAppDigits(contact.whatsappNumber);
         </div>
 
         <div>
-          <span class="block text-sm font-medium text-emerald mb-1.5">Attending?</span>
+          <span class="block font-serif text-xs uppercase tracking-[0.22em] text-olive-ink font-medium mb-2">
+            Attending?
+          </span>
           <div class="grid grid-cols-3 gap-2">
             {
               ['Yes', 'No', 'Maybe'].map((choice, i) => (
@@ -79,7 +90,7 @@ const whatsappDigits = formatWhatsAppDigits(contact.whatsappNumber);
                     checked={i === 0}
                     class="peer sr-only"
                   />
-                  <span class="flex items-center justify-center rounded-xl border border-gold/45 bg-white/80 py-2.5 text-xs sm:text-sm font-medium text-ink transition peer-checked:border-emerald peer-checked:bg-emerald peer-checked:text-ivory">
+                  <span class="flex items-center justify-center rounded-full border border-sage-line bg-white/80 py-2.5 font-serif text-sm font-medium text-olive-ink transition peer-checked:border-olive peer-checked:bg-olive peer-checked:text-cream">
                     {choice}
                   </span>
                 </label>
@@ -90,8 +101,11 @@ const whatsappDigits = formatWhatsAppDigits(contact.whatsappNumber);
       </div>
 
       <!-- Optional Message -->
-      <div>
-        <label for="rsvp-message" class="block text-sm font-medium text-emerald mb-1.5">
+      <div data-reveal="up" style="--reveal-delay: 160ms;">
+        <label
+          for="rsvp-message"
+          class="block font-serif text-xs uppercase tracking-[0.22em] text-olive-ink font-medium mb-2"
+        >
           Message &amp; Duas
         </label>
         <textarea
@@ -99,35 +113,37 @@ const whatsappDigits = formatWhatsAppDigits(contact.whatsappNumber);
           name="message"
           rows="3"
           placeholder="Which events will you be joining, or leave a warm blessing for the couple..."
-          class="w-full rounded-xl border border-gold/45 bg-white/80 px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/20"
+          class="w-full rounded-xl border border-sage-line bg-white/80 px-4 py-3 font-serif text-base text-olive-ink placeholder:text-taupe-soft/75 focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/15"
         ></textarea>
       </div>
 
       <!-- Submit Button -->
-      <button
-        type="submit"
-        class="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-maroon px-7 py-3.5 text-sm font-semibold tracking-wide text-ivory shadow-md transition hover:bg-maroon-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon"
-      >
-        <svg class="w-5 h-5 text-gold-light shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37z" />
-        </svg>
-        <span>{rsvpSection.submitLabel}</span>
-      </button>
+      <div data-reveal="up" style="--reveal-delay: 240ms;">
+        <button
+          type="submit"
+          class="btn-press w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-olive px-7 py-3.5 font-serif text-xs sm:text-sm font-medium uppercase tracking-[0.24em] text-cream shadow-sm hover:bg-olive-deep cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-cream/90 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37z" />
+          </svg>
+          <span>{rsvpSection.submitLabel}</span>
+        </button>
+      </div>
 
       <!-- On-Page Success Message -->
       <div
         id="rsvp-success"
-        class="hidden rounded-2xl border border-emerald/30 bg-emerald/10 p-4 text-center"
+        class="hidden rounded-2xl border border-olive/30 bg-olive/8 p-4 text-center"
         role="status"
       >
-        <p class="font-serif text-lg font-semibold text-emerald">{rsvpSection.successTitle}</p>
-        <p class="mt-1 text-xs sm:text-sm text-ink/85">{rsvpSection.successBody}</p>
+        <p class="font-serif text-lg font-semibold text-olive-deep">{rsvpSection.successTitle}</p>
+        <p class="mt-1 font-serif text-sm text-olive-ink/85">{rsvpSection.successBody}</p>
         <a
           id="rsvp-whatsapp-fallback"
           href="#"
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-maroon underline underline-offset-4 hover:text-emerald"
+          class="mt-3 inline-flex items-center gap-1.5 font-serif text-xs uppercase tracking-[0.18em] text-olive underline underline-offset-4 hover:text-olive-deep"
         >
           Open WhatsApp Message Again
         </a>
@@ -135,30 +151,39 @@ const whatsappDigits = formatWhatsAppDigits(contact.whatsappNumber);
     </form>
 
     <!-- Contact Numbers for Help -->
-    <div class="mt-6 rounded-2xl border border-gold/35 bg-ivory/95 p-5 sm:p-6 shadow-sm text-center">
-      <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-maroon font-semibold">
+    <div
+      class="mt-7 rounded-[1.75rem] border border-sage-line/65 bg-cream/90 p-5 sm:p-6 text-center"
+    >
+      <p
+        data-reveal="up"
+        class="font-serif text-[11px] sm:text-xs uppercase tracking-[0.26em] text-taupe font-medium"
+      >
         {contact.helpHeading}
       </p>
       <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
         {
-          contact.helpContacts.map((person) => {
+          contact.helpContacts.map((person, index) => {
             const waHelpUrl = buildWhatsAppUrl(
               person.whatsappPhone,
               `Assalam-o-Alaikum ${person.name}! I need help regarding the ${couple.displayTitle} wedding invitation.`
             );
             return (
-              <div class="rounded-xl border border-gold/30 bg-ivory-deep/50 px-4 py-3.5 flex flex-col items-center gap-1.5">
-                <p class="font-serif text-base font-semibold text-emerald">{person.name}</p>
+              <div
+                data-reveal="up"
+                style={`--reveal-delay: ${Math.min((index + 1) * 80, 240)}ms;`}
+                class="rounded-2xl border border-sage-line/55 bg-blush-soft/70 px-4 py-4 flex flex-col items-center gap-1.5"
+              >
+                <p class="font-serif text-lg font-medium text-olive-ink">{person.name}</p>
                 <a
                   href={person.telHref}
-                  class="text-sm font-medium text-ink hover:text-maroon transition tracking-wide"
+                  class="font-serif text-base text-taupe hover:text-olive transition tracking-wider"
                 >
                   {person.phoneDisplay}
                 </a>
-                <div class="mt-1 flex items-center gap-2">
+                <div class="mt-2 flex items-center gap-2">
                   <a
                     href={person.telHref}
-                    class="inline-flex items-center gap-1 rounded-full border border-emerald/25 bg-emerald/5 px-3 py-1 text-[11px] font-medium text-emerald transition hover:bg-emerald hover:text-ivory"
+                    class="btn-press inline-flex items-center rounded-full border border-olive/35 bg-white/75 px-3.5 py-1 font-serif text-[11px] uppercase tracking-[0.18em] text-olive hover:bg-olive hover:text-cream"
                   >
                     Call
                   </a>
@@ -166,7 +191,7 @@ const whatsappDigits = formatWhatsAppDigits(contact.whatsappNumber);
                     href={waHelpUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 rounded-full border border-gold/50 bg-gold/10 px-3 py-1 text-[11px] font-medium text-emerald-dark transition hover:bg-gold"
+                    class="btn-press inline-flex items-center rounded-full border border-sage/60 bg-olive/10 px-3.5 py-1 font-serif text-[11px] uppercase tracking-[0.18em] text-olive-deep hover:bg-olive hover:text-cream"
                   >
                     WhatsApp
                   </a>

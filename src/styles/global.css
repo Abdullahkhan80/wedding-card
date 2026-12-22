@@ -1,33 +1,58 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #FFF5F7;
-  --color-ivory-deep: #F9E3E8;
-  --color-emerald: #5E1B34;
-  --color-emerald-dark: #3B0F20;
-  --color-maroon: #9E3356;
-  --color-maroon-dark: #78203D;
-  --color-gold: #C9A227;
-  --color-gold-light: #E8C768;
-  --color-ink: #2B1720;
-  --color-muted: #6E525C;
+  /* Romantic blush-ivory, linen cream & botanical olive palette */
+  --color-blush: #F5E7E5;
+  --color-blush-soft: #FAF2F0;
+  --color-cream: #FBF7F4;
+  --color-paper: #EAE1D6;
+  --color-paper-deep: #DDD1C4;
+  --color-ribbon: #F5D1D6;
+  --color-ribbon-light: #FDEEEF;
+  --color-ribbon-shadow: #DFB3B9;
 
-  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --color-olive: #52673E;
+  --color-olive-deep: #3E4E2F;
+  --color-olive-soft: #6C7E57;
+  --color-sage: #8C9A7A;
+  --color-sage-line: #C7CDBE;
+
+  --color-olive-ink: #3E4436;
+  --color-taupe: #7D706A;
+  --color-taupe-soft: #A1938D;
+
+  /* Compatibility aliases so any shared utility keeps working */
+  --color-ivory: #FAF2F0;
+  --color-ivory-deep: #F1E3E0;
+  --color-emerald: #52673E;
+  --color-emerald-dark: #3E4E2F;
+  --color-maroon: #7D706A;
+  --color-maroon-dark: #5B504B;
+  --color-gold: #8C9A7A;
+  --color-gold-light: #D9DFCF;
+  --color-ink: #3E4436;
+  --color-muted: #7D706A;
+
+  --font-script: "Pinyon Script", "Cormorant Garamond", Georgia, cursive;
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-arabic: "Amiri", "Traditional Arabic", Georgia, serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FFF5F7;
-    color: #2B1720;
-    font-family: var(--font-sans);
+    background-color: #F5E7E5;
+    color: #3E4436;
+    font-family: var(--font-serif);
+    overflow-x: clip;
   }
 
   body {
-    background-color: #FFF5F7;
-    overflow-x: hidden;
+    background-color: #F5E7E5;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4 {
@@ -35,23 +60,511 @@
   }
 }
 
-/* Subtle luxury Mughal-inspired lattice texture */
-.bg-jali-pattern {
-  background-image: radial-gradient(rgba(201, 162, 39, 0.14) 1px, transparent 1px);
-  background-size: 22px 22px;
+.font-script {
+  font-family: var(--font-script);
 }
 
-/* Scroll fade-in animation powered by IntersectionObserver */
-.reveal {
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+/* Soft linen paper background sheen for fallback/layering */
+.bg-paper-grain {
+  background-color: #EAE1D6;
+  background-image:
+    radial-gradient(rgba(110, 92, 74, 0.08) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(255, 255, 255, 0.35) 0.7px, transparent 0.7px);
+  background-size: 9px 9px;
+  background-position: 0 0, 4.5px 4.5px;
+}
+
+/* ----------------------------------------------------------------
+   Scroll Reveal System (transform + opacity only, zero permanent will-change)
+---------------------------------------------------------------- */
+.reveal,
+[data-reveal] {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 580ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
-.reveal.is-visible {
+[data-reveal="scale"] {
+  transform: scale(0.985);
+}
+
+[data-reveal="fade"] {
+  transform: none;
+}
+
+.reveal.is-visible,
+[data-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+}
+
+/* Subtle countdown seconds opacity pulse on tick (no layout shift) */
+@keyframes cdTickPulse {
+  0% {
+    opacity: 0.62;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.cd-tick {
+  animation: cdTickPulse 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ----------------------------------------------------------------
+   Full-screen Cream Ribbon-Bow Envelope Opening Timeline (~2.35s)
+   0–180ms:     bow swells softly (1.03) as tap feedback
+   120–520ms:   bow unties/drifts up & fades; tap hint fades out
+   380–1180ms:  envelope lowers subtly so top flap folds cleanly into
+                view in 3D (rotateX 0 -> -172deg), revealing its inner
+                ivory/blush lining and resting behind the opening
+   900–1900ms:  invitation card emerges smoothly out of the pocket
+                (44% -> 0%, scale 0.82 -> 1) with pocket in front
+   1650–2250ms: left/right/bottom pocket panels slide away; back & flap fade
+   1720–2020ms: card cover preview title dissolves before Phase 5
+   2050–2350ms: overlay crossfades seamlessly to real hero; Phase 5
+                hero text stagger begins at 2050ms; scroll unlocks at 2350ms
+---------------------------------------------------------------- */
+@keyframes bowUntie {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+    opacity: 1;
+  }
+  34% {
+    transform: translate3d(-50%, -50%, 0) scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-50%, calc(-50% - 10px), 0) scale(0.88);
+    opacity: 0;
+  }
+}
+
+@keyframes bowIdle {
+  0%,
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-50%, -50%, 0) scale(1.022);
+  }
+}
+
+@keyframes envHintEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes envHintExit {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+@keyframes envCarrierLower {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, 26%, 0) scale(0.8);
+  }
+}
+
+@keyframes envFlapZDrop {
+  0%,
+  49% {
+    z-index: 30;
+  }
+  50%,
+  100% {
+    z-index: 8;
+  }
+}
+
+/* Physical 3D fold-back of the top flap around top hinge (stays opaque during fold!) */
+@keyframes flapTopFoldBack {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-172deg);
+  }
+}
+
+@keyframes flapLiftShadow {
+  0% {
+    opacity: 0.24;
+  }
+  65% {
+    opacity: 0.08;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes envCardEmerge {
+  0% {
+    transform: translate3d(0, 48%, 0) scale(0.78);
+  }
+  62% {
+    transform: translate3d(0, 5%, 0) scale(0.78);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes envCardShadowLift {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes envFadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes flapLeftPart {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-28%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes flapRightPart {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(28%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes flapBottomPart {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 26%, 0);
+    opacity: 0;
+  }
+}
+
+.env-perspective {
+  perspective: 1400px;
+  perspective-origin: 50% 42%;
+}
+
+.env-flap-carrier-perspective {
+  perspective: 1400px;
+  perspective-origin: 50% 28%;
+}
+
+.env-bow-idle {
+  animation: bowIdle 3.4s ease-in-out infinite;
+}
+
+.env-bow-opening {
+  animation: bowUntie 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.env-hint-enter {
+  animation: envHintEnter 900ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both;
+}
+
+.env-hint-exit {
+  animation: envHintExit 320ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.env-carrier-opening {
+  transform-origin: 50% 100%;
+  animation: envCarrierLower 800ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both;
+}
+
+.env-flap-carrier-opening {
+  transform-origin: 50% 100%;
+  animation:
+    envCarrierLower 800ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both,
+    envFlapZDrop 800ms step-end 380ms both;
+}
+
+.env-flap-top-3d {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+}
+
+.env-flap-top-opening {
+  animation: flapTopFoldBack 800ms cubic-bezier(0.45, 0.05, 0.55, 0.95) 380ms both;
+}
+
+.env-flap-shadow-opening {
+  animation: flapLiftShadow 720ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both;
+}
+
+.env-card-resting {
+  transform-origin: 50% 0%;
+  transform: translate3d(0, 48%, 0) scale(0.78);
+}
+
+.env-card-opening {
+  transform-origin: 50% 0%;
+  animation: envCardEmerge 1150ms cubic-bezier(0.22, 1, 0.36, 1) 950ms both;
+}
+
+.env-card-shadow-opening {
+  animation: envCardShadowLift 800ms cubic-bezier(0.22, 1, 0.36, 1) 960ms both;
+}
+
+.env-card-title-opening {
+  animation: envFadeOut 280ms cubic-bezier(0.22, 1, 0.36, 1) 1750ms both;
+}
+
+.env-flap-left-opening {
+  animation: flapLeftPart 500ms cubic-bezier(0.22, 1, 0.36, 1) 1650ms both;
+}
+
+.env-flap-right-opening {
+  animation: flapRightPart 500ms cubic-bezier(0.22, 1, 0.36, 1) 1650ms both;
+}
+
+.env-flap-bottom-opening {
+  animation: flapBottomPart 500ms cubic-bezier(0.22, 1, 0.36, 1) 1650ms both;
+}
+
+.env-back-opening {
+  animation: envFadeOut 450ms cubic-bezier(0.22, 1, 0.36, 1) 1800ms both;
+}
+
+.env-backdrop-opening {
+  animation: envFadeOut 450ms cubic-bezier(0.22, 1, 0.36, 1) 1800ms both;
+}
+
+.env-stage-crossfade {
+  animation: envFadeOut 300ms cubic-bezier(0.22, 1, 0.36, 1) 2050ms both;
+}
+
+/* Soft drop shadows on folded envelope triangles */
+.env-shadow-bottom {
+  filter: drop-shadow(0 -1px 5px rgba(80, 62, 48, 0.16));
+}
+
+.env-shadow-left {
+  filter: drop-shadow(1px 0 5px rgba(80, 62, 48, 0.12));
+}
+
+.env-shadow-right {
+  filter: drop-shadow(-1px 0 5px rgba(80, 62, 48, 0.12));
+}
+
+.env-shadow-top {
+  filter: drop-shadow(0 5px 12px rgba(72, 54, 40, 0.2));
+}
+
+/* ----------------------------------------------------------------
+   Post-envelope Hero Depth + 10-Step Sequential Reveal (Phase 5)
+---------------------------------------------------------------- */
+.hero-depth {
+  opacity: 1;
+  transform: none;
+}
+
+#top.hero-revealed .hero-depth {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-stagger {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-stagger-name {
+  transform: translate3d(0, 12px, 0) scale(0.985);
+}
+
+#top.hero-revealed .hero-stagger {
+  opacity: 1;
+  transform: none;
+}
+
+#top.hero-revealed .hero-stagger-1  { transition-delay: 0ms; }
+#top.hero-revealed .hero-stagger-2  { transition-delay: 120ms; }
+#top.hero-revealed .hero-stagger-3  { transition-delay: 240ms; }
+#top.hero-revealed .hero-stagger-4  { transition-delay: 360ms; }
+#top.hero-revealed .hero-stagger-5  { transition-delay: 480ms; }
+#top.hero-revealed .hero-stagger-6  { transition-delay: 600ms; }
+#top.hero-revealed .hero-stagger-7  { transition-delay: 720ms; }
+#top.hero-revealed .hero-stagger-8  { transition-delay: 840ms; }
+#top.hero-revealed .hero-stagger-9  { transition-delay: 960ms; }
+#top.hero-revealed .hero-stagger-10 { transition-delay: 1080ms; }
+
+/* ----------------------------------------------------------------
+   Tasteful, low-cost Ambient Motion
+---------------------------------------------------------------- */
+@keyframes greenerySwayTop {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) rotate(-0.45deg);
+  }
+  50% {
+    transform: translate3d(calc(-50% + 4px), 1px, 0) rotate(0.45deg);
+  }
+}
+
+@keyframes greenerySwayBottom {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scaleY(-1) rotate(0.4deg);
+  }
+  50% {
+    transform: translate3d(calc(-50% - 4px), 0, 0) scaleY(-1) rotate(-0.4deg);
+  }
+}
+
+@keyframes chandelierBreath {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 0.94;
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+    opacity: 1;
+  }
+}
+
+/* One-shot soft blush petals falling gently after opening */
+@keyframes petalDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--petal-drift-x, 28px), 92vh, 0) rotate(var(--petal-spin, 140deg));
+  }
+}
+
+.ambient-sway-top {
+  transform-origin: top center;
+  animation: greenerySwayTop 8.2s ease-in-out infinite;
+}
+
+.ambient-sway-bottom {
+  transform-origin: bottom center;
+  animation: greenerySwayBottom 8.8s ease-in-out infinite;
+}
+
+.ambient-chandelier {
+  animation: chandelierBreath 6.6s ease-in-out infinite;
+}
+
+.hero-scroll-chevron {
+  opacity: 0;
+}
+
+#top.hero-revealed .hero-scroll-chevron {
+  opacity: 1;
+  animation: gentleFloat 2.8s ease-in-out 1700ms infinite;
+}
+
+.petal-fall {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#top.hero-revealed .petal-fall {
+  animation: petalDrift var(--petal-dur, 4.2s) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--petal-delay, 0ms) 1 both;
+}
+
+/* Graceful top-garland multiply blending */
+.garland-blend {
+  mix-blend-mode: multiply;
+}
+
+/* ----------------------------------------------------------------
+   Button & Interactive Micro-polish
+---------------------------------------------------------------- */
+.btn-press {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+@media (hover: hover) {
+  .btn-press:hover {
+    transform: translate3d(0, -1.5px, 0);
+  }
+}
+
+.btn-press:active {
+  transform: translate3d(0, 0, 0) scale(0.98);
+}
+
+.btn-press:focus-visible {
+  outline: 2px solid #52673E;
+  outline-offset: 3px;
+}
+
+.btn-press-light:focus-visible {
+  outline: 2px solid #FBF7F4;
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -59,276 +572,51 @@
     scroll-behavior: auto;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* Smooth GPU-composited luxury envelope opening choreography */
-@keyframes envSealOpen {
-  0% {
-    transform: translate3d(-50%, -50%, 0) scale(1);
-    opacity: 1;
-  }
-  24% {
-    transform: translate3d(-50%, -50%, 0) scale(0.92);
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(-50%, -50%, 0) scale(1.24);
-    opacity: 0;
-  }
-}
-
-@keyframes envFlapOpen {
-  0% {
-    transform: perspective(1500px) rotateX(0deg);
-    z-index: 40;
-  }
-  42% {
-    transform: perspective(1500px) rotateX(90deg);
-    z-index: 40;
-  }
-  43% {
-    transform: perspective(1500px) rotateX(91deg);
-    z-index: 15;
-  }
-  100% {
-    transform: perspective(1500px) rotateX(178deg);
-    z-index: 15;
-  }
-}
-
-@keyframes envShellGlide {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, 24%, 0);
-  }
-}
-
-@keyframes envCardRise {
-  0% {
-    transform: translate3d(0, 2%, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(0, -34%, 0) scale(1.04);
-  }
-}
-
-.env-seal-opening {
-  animation: envSealOpen 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.env-flap-opening {
-  animation: envFlapOpen 1050ms cubic-bezier(0.25, 1, 0.5, 1) 100ms forwards;
-}
-
-.env-shell-opening {
-  animation: envShellGlide 1350ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
-}
-
-.env-card-opening {
-  animation: envCardRise 1250ms cubic-bezier(0.16, 1, 0.3, 1) 420ms forwards;
-}
-
-/* Smooth entrance animations on page load / reload */
-@keyframes envHeaderEnter {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes envShellEnter {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 28%, 0) scale(0.96);
-  }
-  72% {
-    opacity: 1;
-    transform: translate3d(0, -1.5%, 0) scale(1.005);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes envFlapPeek {
-  0%,
-  100% {
-    transform: perspective(1500px) rotateX(0deg);
-  }
-  45% {
-    transform: perspective(1500px) rotateX(18deg);
-  }
-}
-
-@keyframes envCardPeek {
-  0%,
-  100% {
-    transform: translate3d(0, 2%, 0) scale(1);
-  }
-  48% {
-    transform: translate3d(0, -4.5%, 0) scale(1.008);
-  }
-}
-
-@keyframes envSealEnter {
-  0% {
-    opacity: 0;
-    transform: translate3d(-50%, -50%, 0) scale(1.32);
-  }
-  65% {
-    opacity: 1;
-    transform: translate3d(-50%, -50%, 0) scale(0.94);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(-50%, -50%, 0) scale(1);
-  }
-}
-
-@keyframes envSealIdle {
-  0%,
-  100% {
-    transform: translate3d(-50%, -50%, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-50%, -50%, 0) scale(1.05);
-  }
-}
-
-.env-header-enter {
-  opacity: 0;
-  animation: envHeaderEnter 800ms cubic-bezier(0.22, 1, 0.36, 1) 140ms forwards;
-}
-
-.env-shell-enter {
-  opacity: 0;
-  animation: envShellEnter 980ms cubic-bezier(0.16, 1, 0.3, 1) 60ms forwards;
-}
-
-.env-flap-peek {
-  animation: envFlapPeek 1150ms cubic-bezier(0.37, 0, 0.63, 1) 820ms both;
-}
-
-.env-card-peek {
-  animation: envCardPeek 1150ms cubic-bezier(0.37, 0, 0.63, 1) 860ms both;
-}
-
-.env-seal-enter {
-  opacity: 0;
-  animation:
-    envSealEnter 680ms cubic-bezier(0.22, 1, 0.36, 1) 420ms forwards,
-    envSealIdle 2600ms ease-in-out 1350ms infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .env-header-enter,
-  .env-shell-enter,
-  .env-flap-peek,
-  .env-card-peek,
-  .env-seal-enter {
-    opacity: 1;
-    animation: none;
-  }
-}
-
-/* Post-welcome Hero staggered reveal + glowing bridal border + floating scroll cue */
-.hero-stagger {
-  opacity: 0;
-  transform: translate3d(0, 20px, 0);
-  transition:
-    opacity 850ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-#top.hero-revealed .hero-stagger {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-#top.hero-revealed .hero-stagger-1 { transition-delay: 80ms; }
-#top.hero-revealed .hero-stagger-2 { transition-delay: 190ms; }
-#top.hero-revealed .hero-stagger-3 { transition-delay: 300ms; }
-#top.hero-revealed .hero-stagger-4 { transition-delay: 420ms; }
-#top.hero-revealed .hero-stagger-5 { transition-delay: 540ms; }
-#top.hero-revealed .hero-stagger-6 { transition-delay: 680ms; }
-
-@keyframes heroBorderPulse {
-  0%,
-  100% {
-    box-shadow:
-      0 0 18px rgba(230, 164, 180, 0.22),
-      inset 0 0 22px rgba(201, 162, 39, 0.14);
-    border-color: rgba(201, 162, 39, 0.42);
-  }
-  50% {
-    box-shadow:
-      0 0 30px rgba(230, 164, 180, 0.4),
-      inset 0 0 32px rgba(201, 162, 39, 0.26);
-    border-color: rgba(232, 199, 104, 0.72);
-  }
-}
-
-.hero-glow-frame {
-  border: 1px solid rgba(201, 162, 39, 0.45);
-  animation: heroBorderPulse 4.2s ease-in-out infinite;
-}
-
-@keyframes heroLineGrow {
-  0% {
-    transform: scaleY(0.35);
-    opacity: 0.4;
-  }
-  50% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(0.35);
-    opacity: 0.4;
-  }
-}
-
-@keyframes heroChevronFloat {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, 5px, 0);
-  }
-}
-
-.hero-scroll-line {
-  transform-origin: top center;
-  animation: heroLineGrow 2.4s ease-in-out infinite;
-}
-
-.hero-scroll-chevron {
-  animation: heroChevronFloat 2.4s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  [data-reveal],
+  .hero-depth,
   .hero-stagger {
-    opacity: 1;
-    transform: none;
-    transition: none;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
-  .hero-glow-frame,
-  .hero-scroll-line,
+
+  .env-bow-idle,
+  .env-bow-opening,
+  .env-hint-enter,
+  .env-hint-exit,
+  .env-carrier-opening,
+  .env-flap-carrier-opening,
+  .env-flap-top-opening,
+  .env-flap-shadow-opening,
+  .env-card-opening,
+  .env-card-shadow-opening,
+  .env-card-title-opening,
+  .env-flap-left-opening,
+  .env-flap-right-opening,
+  .env-flap-bottom-opening,
+  .env-back-opening,
+  .env-backdrop-opening,
+  .env-stage-crossfade,
+  .ambient-sway-top,
+  .ambient-sway-bottom,
+  .ambient-chandelier,
+  .hero-scroll-chevron,
+  .petal-fall,
+  .cd-tick {
+    animation: none !important;
+  }
+
   .hero-scroll-chevron {
-    animation: none;
+    opacity: 1 !important;
+  }
+
+  .petal-fall {
+    display: none !important;
+  }
+
+  .btn-press:hover,
+  .btn-press:active {
+    transform: none;
   }
 }
