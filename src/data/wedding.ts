@@ -274,7 +274,7 @@ export const weddingData: WeddingConfig = {
     sectionLabel: 'Confirm Your Presence',
     heading: 'RSVP Karein',
     subheading:
-      'Let our families know how many seats to reserve for you. Submitting opens WhatsApp with your response ready to send.',
+      'Please share your warm wishes and let our families know if you will be joining us. Submitting opens WhatsApp with your message ready to send.',
     submitLabel: 'Confirm via WhatsApp',
     successTitle: 'JazakAllah Khair — Your RSVP is Ready!',
     successBody:

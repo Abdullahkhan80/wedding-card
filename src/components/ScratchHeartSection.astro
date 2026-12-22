@@ -1,0 +1,365 @@
+---
+import { weddingData } from '../data/wedding';
+
+const { hero, events } = weddingData;
+const primaryEvent = events[0];
+const targetDate = new Date(hero.countdownTargetIso);
+const weekday = Number.isNaN(targetDate.getTime())
+  ? ''
+  : targetDate.toLocaleDateString('en-US', {
+      weekday: 'long',
+      timeZone: 'Asia/Karachi',
+    });
+const timeDisplay = primaryEvent?.timeDisplay || '1:00 PM – 4:00 PM';
+
+// Pure CSS confetti dots/petals that burst softly once the date is revealed
+const confettiPieces = [
+  { x: '-110px', y: '-130px', rot: '-140deg', size: '8px', color: '#D78A97', delay: '0ms', round: true },
+  { x: '-78px',  y: '-155px', rot: '110deg',  size: '7px', color: '#B46876', delay: '40ms', round: false },
+  { x: '-45px',  y: '-170px', rot: '-90deg',  size: '9px', color: '#EBBEC6', delay: '20ms', round: true },
+  { x: '-18px',  y: '-148px', rot: '160deg',  size: '6px', color: '#8C9A7A', delay: '70ms', round: false },
+  { x: '15px',   y: '-172px', rot: '-125deg', size: '8px', color: '#D78A97', delay: '30ms', round: true },
+  { x: '48px',   y: '-158px', rot: '135deg',  size: '7px', color: '#C97B89', delay: '50ms', round: false },
+  { x: '82px',   y: '-140px', rot: '-155deg', size: '9px', color: '#EBBEC6', delay: '10ms', round: true },
+  { x: '114px',  y: '-115px', rot: '95deg',   size: '6px', color: '#8C9A7A', delay: '60ms', round: true },
+  { x: '-128px', y: '-70px',  rot: '120deg',  size: '7px', color: '#E4B0B8', delay: '80ms', round: false },
+  { x: '-96px',  y: '-45px',  rot: '-115deg', size: '6px', color: '#A95F6D', delay: '45ms', round: true },
+  { x: '98px',   y: '-55px',  rot: '145deg',  size: '7px', color: '#D78A97', delay: '55ms', round: false },
+  { x: '128px',  y: '-82px',  rot: '-130deg', size: '8px', color: '#F1C6CD', delay: '25ms', round: true },
+  { x: '-62px',  y: '-105px', rot: '170deg',  size: '6px', color: '#52673E', delay: '90ms', round: true },
+  { x: '60px',   y: '-102px', rot: '-165deg', size: '6px', color: '#A95F6D', delay: '75ms', round: true },
+  { x: '-30px',  y: '-125px', rot: '85deg',   size: '7px', color: '#F3D2D8', delay: '35ms', round: false },
+  { x: '28px',   y: '-128px', rot: '-95deg',  size: '7px', color: '#D78A97', delay: '65ms', round: false },
+];
+---
+
+<section
+  id="save-the-date"
+  class="relative overflow-x-clip bg-blush-soft py-16 sm:py-24 px-5 text-center"
+>
+  <div class="relative z-10 max-w-md mx-auto">
+    <div data-reveal="up">
+      <p class="font-serif text-[11px] uppercase tracking-[0.28em] text-taupe">
+        Scratch to Reveal
+      </p>
+      <h2 class="mt-2 font-script text-4xl sm:text-5xl font-normal text-[#8E5662] leading-tight">
+        Our forever begins
+      </h2>
+      <div class="my-4 flex items-center justify-center gap-3 text-[#C89AA3]" aria-hidden="true">
+        <span class="h-px w-12 bg-current/60"></span>
+        <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+        <span class="h-px w-12 bg-current/60"></span>
+      </div>
+    </div>
+
+    <!-- Interactive Heart Scratch Card -->
+    <div
+      id="scratch-heart-card"
+      data-reveal="up"
+      style="--reveal-delay: 100ms;"
+      class="relative mx-auto mt-6 w-[280px] h-[260px] sm:w-[310px] sm:h-[288px] select-none"
+    >
+      <!-- Confetti burst layer (fires once on reveal) -->
+      <div
+        id="scratch-confetti"
+        class="pointer-events-none absolute left-1/2 top-1/2 z-30 w-0 h-0"
+        aria-hidden="true"
+      >
+        {confettiPieces.map((p) => (
+          <span
+            class={`scratch-confetti-piece absolute block ${p.round ? 'rounded-full' : 'rounded-[2px]'}`}
+            style={`width:${p.size};height:${p.round ? p.size : '5px'};background:${p.color};--cf-x:${p.x};--cf-y:${p.y};--cf-rot:${p.rot};--cf-delay:${p.delay};`}
+          ></span>
+        ))}
+      </div>
+
+      <!-- Revealed wedding date inside the heart -->
+      <div
+        class="absolute inset-0 flex flex-col items-center justify-center px-6 pb-4 text-center"
+        aria-live="polite"
+      >
+        <p class="font-serif italic text-base sm:text-lg text-[#7D5860]">
+          You&rsquo;re Invited!
+        </p>
+        <p class="mt-1 font-serif text-2xl sm:text-[1.7rem] font-semibold tracking-wide text-olive-ink leading-snug">
+          {hero.weddingDateDisplay}
+        </p>
+        {weekday && (
+          <p class="mt-0.5 font-serif text-sm sm:text-base tracking-[0.08em] text-[#7D5860]">
+            {weekday}
+          </p>
+        )}
+        <p class="mt-1 font-serif text-xs sm:text-sm tracking-[0.1em] text-taupe">
+          {timeDisplay}
+        </p>
+      </div>
+
+      <!-- Scratchable rose-blush foil canvas clipped cleanly to heart shape -->
+      <canvas
+        id="scratch-heart-canvas"
+        width="310"
+        height="288"
+        aria-hidden="true"
+        class="scratch-canvas absolute inset-0 z-10 w-full h-full cursor-pointer touch-none"
+      ></canvas>
+
+      <!-- Delicate heart outline frame on top -->
+      <svg
+        viewBox="0 0 310 288"
+        class="pointer-events-none absolute inset-0 z-20 w-full h-full overflow-visible"
+        aria-hidden="true"
+      >
+        <path
+          id="scratch-heart-outline"
+          d="M155 268 C155 268 24 192 24 98 C24 48 62 16 106 16 C129 16 146 28 155 46 C164 28 181 16 204 16 C248 16 286 48 286 98 C286 192 155 268 155 268 Z"
+          fill="none"
+          stroke="#9E636E"
+          stroke-width="1.6"
+        />
+      </svg>
+
+      <!-- Accessible tap/keyboard reveal helper (fades out once revealed) -->
+      <button
+        id="scratch-reveal-btn"
+        type="button"
+        class="sr-only focus:not-sr-only focus:absolute focus:left-1/2 focus:-bottom-10 focus:-translate-x-1/2 focus:z-30 focus:rounded-full focus:bg-olive focus:px-4 focus:py-1.5 focus:font-serif focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-cream"
+      >
+        Reveal Wedding Date
+      </button>
+    </div>
+
+    <p
+      id="scratch-hint"
+      class="mt-3 font-serif italic text-xs sm:text-sm text-taupe/85 transition-opacity duration-500"
+    >
+      Rub the heart softly to reveal our wedding date
+    </p>
+  </div>
+
+  <noscript>
+    <style>
+      #scratch-heart-canvas,
+      #scratch-hint {
+        display: none !important;
+      }
+    </style>
+  </noscript>
+</section>
+
+<style>
+  .scratch-canvas {
+    transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .scratch-canvas.is-revealed {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .scratch-confetti-piece {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.5);
+  }
+
+  #scratch-confetti.is-bursting .scratch-confetti-piece {
+    animation: scratchConfettiBurst 1150ms cubic-bezier(0.18, 0.8, 0.3, 1) var(--cf-delay, 0ms) both;
+  }
+
+  @keyframes scratchConfettiBurst {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+    }
+    18% {
+      opacity: 0.95;
+    }
+    75% {
+      opacity: 0.8;
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--cf-x), var(--cf-y), 0) scale(1) rotate(var(--cf-rot));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scratch-canvas {
+      transition: none !important;
+    }
+
+    #scratch-confetti {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  const HEART_PATH =
+    'M155 268 C155 268 24 192 24 98 C24 48 62 16 106 16 C129 16 146 28 155 46 C164 28 181 16 204 16 C248 16 286 48 286 98 C286 192 155 268 155 268 Z';
+
+  const canvas = document.getElementById('scratch-heart-canvas') as HTMLCanvasElement | null;
+  const confetti = document.getElementById('scratch-confetti');
+  const hint = document.getElementById('scratch-hint');
+  const revealBtn = document.getElementById('scratch-reveal-btn');
+
+  if (canvas) {
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const W = canvas.width;
+    const H = canvas.height;
+    const heartPath2D = new Path2D(HEART_PATH);
+    let revealed = false;
+    let isDrawing = false;
+    let lastPoint: { x: number; y: number } | null = null;
+    let lastCheck = 0;
+
+    const prefersReduced =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+    const paintFoil = () => {
+      if (!ctx) return;
+      ctx.save();
+      ctx.clearRect(0, 0, W, H);
+      ctx.clip(heartPath2D);
+
+      // Soft blush-rose metallic foil gradient matching the wedding palette
+      const grad = ctx.createLinearGradient(24, 16, 286, 268);
+      grad.addColorStop(0, '#E9C5CC');
+      grad.addColorStop(0.28, '#F6DCE0');
+      grad.addColorStop(0.54, '#DFB0B9');
+      grad.addColorStop(0.78, '#F4D5DA');
+      grad.addColorStop(1, '#D8A2AC');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle diagonal shimmer sheen
+      const sheen = ctx.createLinearGradient(0, 60, W, 190);
+      sheen.addColorStop(0, 'rgba(255,255,255,0)');
+      sheen.addColorStop(0.45, 'rgba(255,255,255,0.34)');
+      sheen.addColorStop(0.55, 'rgba(255,255,255,0.08)');
+      sheen.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = sheen;
+      ctx.fillRect(0, 0, W, H);
+
+      // Delicate paper/foil micro-grain dots
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      for (let i = 0; i < 140; i++) {
+        const px = ((i * 73) % 270) + 20;
+        const py = ((i * 127) % 250) + 16;
+        ctx.fillRect(px, py, 1.5, 1.5);
+      }
+
+      // Centered whisper label on foil
+      ctx.fillStyle = 'rgba(94, 58, 66, 0.72)';
+      ctx.font = 'italic 19px "Cormorant Garamond", Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Scratch Here', W / 2, H / 2 - 12);
+
+      ctx.font = '500 10px "Poppins", sans-serif';
+      ctx.fillStyle = 'rgba(94, 58, 66, 0.56)';
+      ctx.fillText('TO REVEAL THE DATE', W / 2, H / 2 + 14);
+
+      ctx.restore();
+    };
+
+    const getCanvasPoint = (event: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((event.clientX - rect.left) / rect.width) * W,
+        y: ((event.clientY - rect.top) / rect.height) * H,
+      };
+    };
+
+    const completeReveal = () => {
+      if (revealed) return;
+      revealed = true;
+      isDrawing = false;
+      canvas.classList.add('is-revealed');
+      if (hint) {
+        hint.textContent = 'Save the date — we cannot wait to celebrate with you!';
+      }
+      if (!prefersReduced) {
+        confetti?.classList.add('is-bursting');
+      }
+    };
+
+    const checkScratchProgress = () => {
+      if (!ctx || revealed) return;
+      const now = performance.now();
+      if (now - lastCheck < 120) return;
+      lastCheck = now;
+
+      const data = ctx.getImageData(0, 0, W, H).data;
+      let totalInside = 0;
+      let clearedInside = 0;
+      // Sample every 8th pixel in X and Y for ultra-fast mobile checks
+      for (let y = 20; y < H - 20; y += 8) {
+        for (let x = 28; x < W - 28; x += 8) {
+          if (ctx.isPointInPath(heartPath2D, x, y)) {
+            totalInside++;
+            const alpha = data[(y * W + x) * 4 + 3];
+            if (alpha < 40) clearedInside++;
+          }
+        }
+      }
+      if (totalInside > 0 && clearedInside / totalInside >= 0.42) {
+        completeReveal();
+      }
+    };
+
+    const scratchAt = (point: { x: number; y: number }) => {
+      if (!ctx || revealed) return;
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 42;
+      ctx.beginPath();
+      if (lastPoint) {
+        ctx.moveTo(lastPoint.x, lastPoint.y);
+      } else {
+        ctx.moveTo(point.x, point.y);
+      }
+      ctx.lineTo(point.x, point.y);
+      ctx.stroke();
+      ctx.restore();
+      lastPoint = point;
+      checkScratchProgress();
+    };
+
+    paintFoil();
+
+    canvas.addEventListener('pointerdown', (event) => {
+      if (revealed) return;
+      if (prefersReduced) {
+        completeReveal();
+        return;
+      }
+      isDrawing = true;
+      lastPoint = null;
+      canvas.setPointerCapture(event.pointerId);
+      scratchAt(getCanvasPoint(event));
+    });
+
+    canvas.addEventListener('pointermove', (event) => {
+      if (!isDrawing || revealed) return;
+      scratchAt(getCanvasPoint(event));
+    });
+
+    const stopDrawing = () => {
+      if (!isDrawing) return;
+      isDrawing = false;
+      lastPoint = null;
+      lastCheck = 0;
+      checkScratchProgress();
+    };
+
+    canvas.addEventListener('pointerup', stopDrawing);
+    canvas.addEventListener('pointercancel', stopDrawing);
+    canvas.addEventListener('pointerleave', stopDrawing);
+
+    revealBtn?.addEventListener('click', completeReveal);
+  }
+</script>
