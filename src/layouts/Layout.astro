@@ -1,4 +1,5 @@
 ---
+import 'lenis/dist/lenis.css';
 import '../styles/global.css';
 import { weddingData } from '../data/wedding';
 
@@ -8,10 +9,31 @@ interface Props {
 
 const { preloadEnvelopeUrl } = Astro.props;
 const { seo, couple, welcome } = weddingData;
-const ogBaseUrl = Astro.site ?? new URL(seo.canonicalUrl).origin;
+const rawDeployUrl =
+  import.meta.env.PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : '') ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '') ||
+  process.env.URL ||
+  process.env.CF_PAGES_URL ||
+  '';
+const isPlaceholderCanonical = seo.canonicalUrl.includes('example.com');
+const siteOrigin =
+  Astro.site?.href ||
+  rawDeployUrl ||
+  (!isPlaceholderCanonical ? new URL(seo.canonicalUrl).origin : '');
+const canonicalUrl = !isPlaceholderCanonical
+  ? seo.canonicalUrl
+  : siteOrigin
+    ? new URL('/', siteOrigin).href
+    : '';
 const ogImageUrl = seo.ogImage.startsWith('http')
   ? seo.ogImage
-  : new URL(seo.ogImage, ogBaseUrl).href;
+  : siteOrigin
+    ? new URL(seo.ogImage, siteOrigin).href
+    : seo.ogImage;
+const isHttpsOgImage = ogImageUrl.startsWith('https://');
 ---
 
 <!doctype html>
@@ -21,19 +43,21 @@ const ogImageUrl = seo.ogImage.startsWith('http')
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
-    <link rel="canonical" href={seo.canonicalUrl} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
     <!-- Open Graph (WhatsApp / Facebook / Instagram link preview card) -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={seo.title} />
     <meta property="og:description" content={seo.description} />
-    <meta property="og:url" content={seo.canonicalUrl} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={ogImageUrl} />
+    {isHttpsOgImage && <meta property="og:image:secure_url" content={ogImageUrl} />}
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${couple.displayTitle} — Wedding Invitation Card`} />
     <meta property="og:site_name" content={couple.displayTitle} />
+    <link rel="image_src" href={ogImageUrl} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -77,6 +101,18 @@ const ogImageUrl = seo.ogImage.startsWith('http')
           z-index: 50;
           background-color: #eae1d6;
           opacity: 1;
+          visibility: visible;
+          overflow: hidden;
+        }
+        #welcome-screen[data-state="closed"] .env-card-layer,
+        #welcome-screen[data-state="closed"] .env-card-layer img {
+          position: absolute;
+          inset: 0;
+          visibility: hidden !important;
+          opacity: 0 !important;
+          pointer-events: none;
+        }
+        #welcome-screen[data-state="opening"] .env-card-layer {
           visibility: visible;
         }
         #welcome-screen[data-state="open"] {
@@ -125,6 +161,46 @@ const ogImageUrl = seo.ogImage.startsWith('http')
     <slot />
 
     <script>
+      import Lenis from 'lenis';
+
+      // Smooth scrolling via Lenis (disabled under prefers-reduced-motion)
+      const initSmoothScroll = () => {
+        const prefersReduced =
+          window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+        if (prefersReduced) return null;
+
+        const lenis = new Lenis({
+          autoRaf: true,
+          smoothWheel: true,
+          lerp: 0.08,
+          anchors: true,
+        });
+
+        // Keep top position on reload / bfcache restore
+        lenis.scrollTo(0, { immediate: true });
+        window.addEventListener('pageshow', () => {
+          lenis.scrollTo(0, { immediate: true });
+        });
+
+        // Keep scroll locked while the envelope overlay is closed/opening
+        const welcome = document.getElementById('welcome-screen');
+        if (welcome && welcome.getAttribute('data-state') !== 'open') {
+          lenis.stop();
+          window.addEventListener(
+            'welcome:opened',
+            () => {
+              lenis.start();
+              lenis.resize();
+            },
+            { once: true }
+          );
+        }
+
+        return lenis;
+      };
+
+      initSmoothScroll();
+
       // Reusable IntersectionObserver scroll-reveal controller
       const initScrollReveals = () => {
         const targets = Array.from(document.querySelectorAll<HTMLElement>('.reveal, [data-reveal]'));
@@ -152,7 +228,7 @@ const ogImageUrl = seo.ogImage.startsWith('http')
                 }
               });
             },
-            { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
+            { threshold: 0.08, rootMargin: '0px 0px 0px 0px' }
           );
 
           targets.forEach((el) => {

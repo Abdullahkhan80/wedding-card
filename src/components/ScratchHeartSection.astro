@@ -104,6 +104,7 @@ const confettiPieces = [
         id="scratch-heart-canvas"
         width="310"
         height="288"
+        data-lenis-prevent
         aria-hidden="true"
         class="scratch-canvas absolute inset-0 z-10 w-full h-full cursor-pointer touch-none"
       ></canvas>
@@ -178,7 +179,7 @@ const confettiPieces = [
   /* Entrance choreography when #save-the-date scrolls into view */
   .scratch-divider-line {
     transform: scaleX(0);
-    transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1) 160ms;
+    transition: transform 1350ms cubic-bezier(0.22, 1, 0.36, 1) 220ms;
   }
 
   .scratch-divider-left {
@@ -193,8 +194,8 @@ const confettiPieces = [
     opacity: 0;
     transform: scale(0.5);
     transition:
-      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
-      transform 620ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+      opacity 950ms cubic-bezier(0.22, 1, 0.36, 1) 180ms,
+      transform 1050ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
   }
 
   #save-the-date.is-entered .scratch-divider-line {
@@ -210,8 +211,8 @@ const confettiPieces = [
     opacity: 0;
     transform: translate3d(0, 18px, 0) scale(0.92);
     transition:
-      opacity 850ms cubic-bezier(0.22, 1, 0.36, 1) 180ms,
-      transform 950ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+      opacity 1500ms cubic-bezier(0.22, 1, 0.36, 1) 260ms,
+      transform 1650ms cubic-bezier(0.22, 1, 0.36, 1) 260ms;
   }
 
   #save-the-date.is-entered .scratch-heart-stage {
@@ -220,7 +221,7 @@ const confettiPieces = [
   }
 
   #save-the-date.is-entered .scratch-heart-stage:not(.is-interacted) {
-    animation: scratchHeartBreath 3.4s ease-in-out 1200ms infinite;
+    animation: scratchHeartBreath 4.8s ease-in-out 2000ms infinite;
   }
 
   @keyframes scratchHeartBreath {
@@ -236,7 +237,7 @@ const confettiPieces = [
   .scratch-outline-path {
     stroke-dasharray: 840;
     stroke-dashoffset: 840;
-    transition: stroke-dashoffset 1450ms cubic-bezier(0.22, 1, 0.36, 1) 240ms;
+    transition: stroke-dashoffset 2500ms cubic-bezier(0.22, 1, 0.36, 1) 320ms;
   }
 
   #save-the-date.is-entered .scratch-outline-path {
@@ -249,7 +250,7 @@ const confettiPieces = [
   }
 
   #save-the-date.is-entered .scratch-heart-stage:not(.is-interacted) .scratch-shimmer-band {
-    animation: scratchShimmerSweep 4.2s cubic-bezier(0.37, 0, 0.63, 1) 1100ms infinite;
+    animation: scratchShimmerSweep 5.8s cubic-bezier(0.37, 0, 0.63, 1) 1900ms infinite;
   }
 
   @keyframes scratchShimmerSweep {
@@ -272,7 +273,7 @@ const confettiPieces = [
   }
 
   .scratch-canvas {
-    transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 950ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .scratch-canvas.is-revealed {
@@ -286,7 +287,7 @@ const confettiPieces = [
   }
 
   #scratch-confetti.is-bursting .scratch-confetti-piece {
-    animation: scratchConfettiBurst 1150ms cubic-bezier(0.18, 0.8, 0.3, 1) var(--cf-delay, 0ms) both;
+    animation: scratchConfettiBurst 1850ms cubic-bezier(0.18, 0.8, 0.3, 1) var(--cf-delay, 0ms) both;
   }
 
   @keyframes scratchConfettiBurst {

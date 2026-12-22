@@ -225,7 +225,7 @@ export default function WelcomeScreen({
         {/* LAYER 2: INVITATION CARD (tucked inside pocket, rises out in Phase 3) */}
         <div
           aria-hidden="true"
-          className={`absolute inset-0 z-[15] overflow-hidden ${
+          className={`env-card-layer absolute inset-0 z-[15] overflow-hidden ${
             isOpening ? 'env-card-opening' : 'env-card-resting'
           }`}
           style={{
