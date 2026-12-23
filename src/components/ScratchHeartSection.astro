@@ -59,10 +59,10 @@ const confettiPieces = [
       </div>
     </div>
 
-    <!-- Interactive Heart Scratch Card -->
+    <!-- Interactive Circle Scratch Card -->
     <div
       id="scratch-heart-card"
-      class="scratch-heart-stage relative mx-auto mt-6 w-[280px] h-[260px] sm:w-[310px] sm:h-[288px] select-none"
+      class="scratch-heart-stage relative mx-auto mt-6 w-[260px] h-[260px] sm:w-[290px] sm:h-[290px] select-none"
     >
       <!-- Confetti burst layer (fires once on reveal) -->
       <div
@@ -78,9 +78,9 @@ const confettiPieces = [
         ))}
       </div>
 
-      <!-- Revealed wedding date inside the heart -->
+      <!-- Revealed wedding date inside the circle -->
       <div
-        class="absolute inset-0 flex flex-col items-center justify-center px-6 pb-4 text-center"
+        class="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
         aria-live="polite"
       >
         <p class="font-serif italic text-base sm:text-lg text-[#7D5860]">
@@ -99,25 +99,25 @@ const confettiPieces = [
         </p>
       </div>
 
-      <!-- Scratchable rose-blush foil canvas clipped cleanly to heart shape -->
+      <!-- Scratchable rose-blush foil canvas clipped cleanly to circle shape -->
       <canvas
         id="scratch-heart-canvas"
-        width="310"
-        height="288"
+        width="290"
+        height="290"
         data-lenis-prevent
         aria-hidden="true"
         class="scratch-canvas absolute inset-0 z-10 w-full h-full cursor-pointer touch-none"
       ></canvas>
 
-      <!-- Delicate heart outline frame + subtle clipped shimmer sweep on top -->
+      <!-- Delicate circle outline frame + subtle clipped shimmer sweep on top -->
       <svg
-        viewBox="0 0 310 288"
+        viewBox="0 0 290 290"
         class="pointer-events-none absolute inset-0 z-20 w-full h-full overflow-visible"
         aria-hidden="true"
       >
         <defs>
-          <clipPath id="scratchHeartClip">
-            <path d="M155 268 C155 268 24 192 24 98 C24 48 62 16 106 16 C129 16 146 28 155 46 C164 28 181 16 204 16 C248 16 286 48 286 98 C286 192 155 268 155 268 Z" />
+          <clipPath id="scratchCircleClip">
+            <circle cx="145" cy="145" r="130" />
           </clipPath>
           <linearGradient id="scratchShimmerGrad" x1="0" y1="0" x2="1" y2="0.35">
             <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
@@ -125,20 +125,23 @@ const confettiPieces = [
             <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
           </linearGradient>
         </defs>
-        <g id="scratch-heart-shimmer" clip-path="url(#scratchHeartClip)">
+        <g id="scratch-heart-shimmer" clip-path="url(#scratchCircleClip)">
           <rect
             class="scratch-shimmer-band"
             x="-120"
             y="0"
             width="110"
-            height="288"
+            height="290"
             fill="url(#scratchShimmerGrad)"
           />
         </g>
-        <path
+        <circle
           id="scratch-heart-outline"
           class="scratch-outline-path"
-          d="M155 268 C155 268 24 192 24 98 C24 48 62 16 106 16 C129 16 146 28 155 46 C164 28 181 16 204 16 C248 16 286 48 286 98 C286 192 155 268 155 268 Z"
+          cx="145"
+          cy="145"
+          r="130"
+          transform="rotate(-90 145 145)"
           fill="none"
           stroke="#9E636E"
           stroke-width="1.6"
@@ -161,7 +164,7 @@ const confettiPieces = [
       style="--reveal-delay: 220ms;"
       class="mt-3 font-serif italic text-xs sm:text-sm text-taupe/85 transition-opacity duration-500"
     >
-      Rub the heart softly to reveal our wedding date
+      Rub the circle softly to reveal our wedding date
     </p>
   </div>
 
@@ -235,8 +238,8 @@ const confettiPieces = [
   }
 
   .scratch-outline-path {
-    stroke-dasharray: 840;
-    stroke-dashoffset: 840;
+    stroke-dasharray: 830;
+    stroke-dashoffset: 830;
     transition: stroke-dashoffset 2500ms cubic-bezier(0.22, 1, 0.36, 1) 320ms;
   }
 
@@ -334,8 +337,9 @@ const confettiPieces = [
 </style>
 
 <script>
-  const HEART_PATH =
-    'M155 268 C155 268 24 192 24 98 C24 48 62 16 106 16 C129 16 146 28 155 46 C164 28 181 16 204 16 C248 16 286 48 286 98 C286 192 155 268 155 268 Z';
+  const CIRCLE_CX = 145;
+  const CIRCLE_CY = 145;
+  const CIRCLE_R = 130;
 
   const section = document.getElementById('save-the-date');
   const stage = document.getElementById('scratch-heart-card');
@@ -368,7 +372,8 @@ const confettiPieces = [
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     const W = canvas.width;
     const H = canvas.height;
-    const heartPath2D = new Path2D(HEART_PATH);
+    const circlePath2D = new Path2D();
+    circlePath2D.arc(CIRCLE_CX, CIRCLE_CY, CIRCLE_R, 0, Math.PI * 2);
     let revealed = false;
     let isDrawing = false;
     let lastPoint: { x: number; y: number } | null = null;
@@ -381,10 +386,10 @@ const confettiPieces = [
       if (!ctx) return;
       ctx.save();
       ctx.clearRect(0, 0, W, H);
-      ctx.clip(heartPath2D);
+      ctx.clip(circlePath2D);
 
       // Soft blush-rose metallic foil gradient matching the wedding palette
-      const grad = ctx.createLinearGradient(24, 16, 286, 268);
+      const grad = ctx.createLinearGradient(15, 15, 275, 275);
       grad.addColorStop(0, '#E9C5CC');
       grad.addColorStop(0.28, '#F6DCE0');
       grad.addColorStop(0.54, '#DFB0B9');
@@ -405,8 +410,8 @@ const confettiPieces = [
       // Delicate paper/foil micro-grain dots
       ctx.fillStyle = 'rgba(255,255,255,0.22)';
       for (let i = 0; i < 140; i++) {
-        const px = ((i * 73) % 270) + 20;
-        const py = ((i * 127) % 250) + 16;
+        const px = ((i * 73) % 260) + 15;
+        const py = ((i * 127) % 260) + 15;
         ctx.fillRect(px, py, 1.5, 1.5);
       }
 
@@ -456,9 +461,9 @@ const confettiPieces = [
       let totalInside = 0;
       let clearedInside = 0;
       // Sample every 8th pixel in X and Y for ultra-fast mobile checks
-      for (let y = 20; y < H - 20; y += 8) {
-        for (let x = 28; x < W - 28; x += 8) {
-          if (ctx.isPointInPath(heartPath2D, x, y)) {
+      for (let y = 15; y < H - 15; y += 8) {
+        for (let x = 15; x < W - 15; x += 8) {
+          if (ctx.isPointInPath(circlePath2D, x, y)) {
             totalInside++;
             const alpha = data[(y * W + x) * 4 + 3];
             if (alpha < 40) clearedInside++;

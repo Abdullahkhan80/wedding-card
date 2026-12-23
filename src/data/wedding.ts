@@ -162,7 +162,7 @@ export const weddingData: WeddingConfig = {
     tagline: 'Bespoke Digital Wedding Invitations & Event Websites',
   },
   seo: {
-    title: 'Rimsha & Qaiser Invitation',
+    title: 'Rimsha & Qaiser Wedding Invitation',
     description: '',
     canonicalUrl: 'https://yourbrandname.example.com/rimsha-qaiser',
     ogImage: '/og-wedding-card.jpg',
